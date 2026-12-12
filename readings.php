@@ -48,8 +48,6 @@ function bg_getData($year, $file='calendar.json') {
 *******************************************************************************/  
 function bg_getDayEvents ($year, $events) {
 	
-	$wd_name = [_("за понедельник"),_("за вторник"),_("за среду"),_("за четверг"),_("за пятницу"),_("за субботу"),_("за Неделю")];
-	
 	// Период триодей в текущем году
 	$triod_period = bg_get_date_by_rule ('0--56,0-56', $year);
 	// Светлая седмица
@@ -76,10 +74,14 @@ function bg_getDayEvents ($year, $events) {
 	$bright_week = bg_get_date_by_rule ('0-1,0-6', $year);
 	// Благовещение с предпразднством и отданием
 	$annunciation = bg_get_date_by_rule ('03-24,03-26', $year);
+	// Троицкая родительская суббота
+	$trinity_sat = bg_get_date_by_rule ('0-48', $year);
 	// Троица и День Святого Духа
 	$trinity = bg_get_date_by_rule ('0-49,0-50', $year);
 	// День Всех Святых
 	$all_saints = bg_get_date_by_rule ('0-56', $year);
+	// День Всех Русских Святых
+	$russian_saints = bg_get_date_by_rule ('0-63', $year);
 	// Отдания праздников по Вс
 	$feastends = bg_get_date_by_rule ('7:01-14;08-13;08-23;09-12;09-21;11-25;12-31', $year);
 	// Собор новомучеников 
@@ -110,53 +112,66 @@ function bg_getDayEvents ($year, $events) {
 				// По воскресеньям на Утрени нет чтений праздников кроме двунадесятых
 				if ($wd == 7 && $event['level'] > 0) $event['readings']['morning'] = '';
 				
+			// Переносим все праздники (кроме Двунадесятых и Великих, а также особых дней) и предпразднства
+				if (((in_array($event['level'], [2,3,4,5,6]) && $event['subtype'] != 'triod') || in_array($event['subtype'],['prefeast']))) {
+				// Во Вселенские родительские субботы переносим:
+					// в Мясопустную - на предыдущую Пт
+					if (in_array($date, bg_get_date_by_rule ('0--57', $year))) {
+						$event['title'] .= ' '.sprintf(_('(перенос с %s ст.ст.)'), $old);
+						$newdate = date ('Y-m-d', strtotime($date.'- 1 days'));
+						if (!is_array($data[$newdate]['events'])) $data[$newdate]['events'] = array();
+						if ($event['subtype'] == 'prefeast') array_unshift($data[$newdate]['events'], $event);	// В начало
+						else $data[$newdate]['events'][] = $event;												// В конец
+//					}
+				 
 			// Переносим полиелейные праздники (кроме Двунадесятых, Великих и бденных, а также особых дней)
-				if ((($event['level'] == 3 && $event['subtype'] != 'triod') || in_array($event['subtype'],['prefeast']))) {
+//				} elseif ((($event['level'] == 3 && $event['subtype'] != 'triod') || in_array($event['subtype'],['prefeast']))) {
 					
-				// Во Вселенские родительские субботы праздники переносим на предыдущий Чт
-					if (in_array($date, $universal_saturday)) {
+					// в Троицкую - полиелей на предыдущий Чт
+					} elseif ($event['level'] == 3 && in_array($date, $trinity_sat)) {
 						$event['title'] .= ' '.sprintf(_('(перенос с %s ст.ст.)'), $old);
 						$newdate = date ('Y-m-d', strtotime($date.'- 2 days'));
 						if (!is_array($data[$newdate]['events'])) $data[$newdate]['events'] = array();
-						array_unshift($data[$newdate]['events'], $event);	// В начало
+						if ($event['subtype'] == 'prefeast') array_unshift($data[$newdate]['events'], $event);	// В начало
+						else $data[$newdate]['events'][] = $event;												// В конец
 
-				// В Димитриевскую родительскую субботу праздники переносим на предыдущую Пт
-					} elseif (in_array($date, $dimitry_saturday)) {
+				// В Димитриевскую родительскую субботу переносим полиелей на предыдущую Пт
+					} elseif ($event['level'] == 3 && in_array($date, $dimitry_saturday)) {
 						$event['title'] .= ' '.sprintf(_('(перенос с %s ст.ст.)'), $old);
 						$newdate = date ('Y-m-d', strtotime($date.'- 1 days'));
 						if (!is_array($data[$newdate]['events'])) $data[$newdate]['events'] = array();
 						array_unshift($data[$newdate]['events'], $event);	// В начало
 					
-				// В Память новомученников земли Русской праздники переносим на предыдущую Сб
-					} elseif (in_array($date, $newmartyrs1)) {
+				// В Память новомученников земли Русской переносим полиелей на предыдущую Сб
+					} elseif ($event['level'] == 3 && in_array($date, $newmartyrs1)) {
 						$event['title'] .= ' '.sprintf(_('(перенос с %s ст.ст.)'), $old);
 						$newdate = date ('Y-m-d', strtotime($date.'- 1 days'));
 						if (!is_array($data[$newdate]['events'])) $data[$newdate]['events'] = array();
 						array_unshift($data[$newdate]['events'], $event);	// В начало
 					
 				// --- но 01-22 и 01-25 на Пн
-					} elseif (in_array($date, $newmartyrs2)) {
+					} elseif ($event['level'] == 3 && in_array($date, $newmartyrs2)) {
 						$event['title'] .= ' '.sprintf(_('(перенос с %s ст.ст.)'), $old);
 						$newdate = date ('Y-m-d', strtotime($date.'+ 1 days'));
 						$data[$newdate]['events'][] = $event;				// В начало
 					
 				// В среду и пятницу сырной седмицы полиелейные праздники меняем на вседневные предыдущего дня
-					} elseif (in_array($date, $wed_fri)) {
+					} elseif ($event['level'] == 3 && in_array($date, $wed_fri)) {
 						$event['title'] .= ' '.sprintf(_('(перенос с %s ст.ст.)'), $old);
 						$newdate = date ('Y-m-d', strtotime($date.'- 1 days'));
 						if (!is_array($data[$newdate]['events'])) $data[$newdate]['events'] = array();
 						array_unshift($data[$newdate]['events'], $event);	// В начало
 						$transfer_dates[$newdate] = $date;
 
-				// Первые 4 дня Великого поста праздники переносим на следующую Сб
-					} elseif (in_array($date, $lent_start)) {
+				// Первые 4 дня Великого поста переносим полиелей на следующую Сб
+					} elseif ($event['level'] == 3 && in_array($date, $lent_start)) {
 						$event['title'] .= ' '.sprintf(_('(перенос с %s ст.ст.)'), $old);
 						$newdate = bg_get_new_date ('0--43', $year);
 						$data[$newdate]['events'][] = $event;											// В начало
 						$transfer_dates[$newdate] = $date;
 
-				// В Ср 4-й седмицы, то есть в преполовение Великого поста праздники переносим на Вт 4-й седмицы
-					} elseif (in_array($date, $lent_half)) {
+				// В Ср 4-й седмицы, то есть в преполовение Великого поста переносим полиелей на Вт 4-й седмицы
+					} elseif ($event['level'] == 3 && in_array($date, $lent_half)) {
 						$event['title'] .= ' '.sprintf(_('(перенос с %s ст.ст.)'),  $old);
 						$newdate = bg_get_new_date ('0--26', $year);
 						if (!is_array($data[$newdate]['events'])) $data[$newdate]['events'] = array();
@@ -174,37 +189,46 @@ function bg_getDayEvents ($year, $events) {
 						array_unshift($data[$newdate]['events'], $event);	// В начало
 						$transfer_dates[$newdate] = $date;
 
-				// В Чт 5-й седмицы — в службу Великого канона праздники переносим на Вт 5-й седмицы
-					} elseif (in_array($date, $grand_canon)) {
+				// В Чт 5-й седмицы — в службу Великого канона переносим полиелей на Вт 5-й седмицы
+					} elseif ($event['level'] == 3 && in_array($date, $grand_canon)) {
 						$event['title'] .= ' '.sprintf(_('(перенос с %s ст.ст.)'), $old);
 						$newdate = bg_get_new_date ('0--19', $year);
 						if (!is_array($data[$newdate]['events'])) $data[$newdate]['events'] = array();
 						array_unshift($data[$newdate]['events'], $event);	// В начало
 						$transfer_dates[$newdate] = $date;
 
-				// В субботу Акафиста (Сб 5-й седмицы) праздники переносим на Неделю 5-ю Великого поста
-					} elseif (in_array($date, $akathist) && $event['subtype'] != 'triod') {
+				// В субботу Акафиста (Сб 5-й седмицы) переносим полиелей на Неделю 5-ю Великого поста
+					} elseif ($event['level'] == 3 && in_array($date, $akathist) && $event['subtype'] != 'triod') {
 						$event['title'] .= ' '.sprintf(_('(перенос с %s ст.ст.)'), $old);
 						$newdate = bg_get_new_date ('0--14', $year);									// В начало			
 						$data[$newdate]['events'][] = $event;			
 
-				// В Троицу и День Святого Духа переносим на Вт троицкой седмицы
-					} elseif (in_array($date, $trinity) && $event['level'] <= 3) {
+				// В Троицу и День Святого Духа переносим полиелей на Вт троицкой седмицы
+					} elseif ($event['level'] == 3 && in_array($date, $trinity)) {
 						$event['title'] .= ' '.sprintf(_('(перенос с %s ст.ст.)'), $old);
 						$newdate = bg_get_new_date ('0-51', $year);
 						$data[$newdate]['events'][] = $event;											// В начало
 						$transfer_dates[$newdate] = $date;
 
-				// В День Всех Святых переносим на Пт троицкой седмицы
-					} elseif (in_array($date, $all_saints) && $event['level'] == 3) {
+				// В День Всех Святых переносим полиелей на Пт троицкой седмицы
+					} elseif ($event['level'] == 3 && in_array($date, $all_saints)) {
 						$event['title'] .= ' '.sprintf(_('(перенос с %s ст.ст.)'), $old);
 						$newdate = bg_get_new_date ('0-54', $year);
 						if (!is_array($data[$newdate]['events'])) $data[$newdate]['events'] = array();
 						array_unshift($data[$newdate]['events'], $event);	// В начало
 						$transfer_dates[$newdate] = $date;
 
+				// В День Всех русских Святых переносим полиелей на Пн
+					} elseif ($event['level'] == 3 && in_array($date, $russian_saints)) {
+						$event['title'] .= ' '.sprintf(_('(перенос с %s ст.ст.)'), $old);
+						$newdate = bg_get_new_date ('0-64', $year);
+						if (!is_array($data[$newdate]['events'])) $data[$newdate]['events'] = array();
+						array_unshift($data[$newdate]['events'], $event);	// В начало
+						$transfer_dates[$newdate] = $date;
+
 				// В отдания праздников в Неделю переносим полиелей на предыдущий день (Сб)
-					} elseif ((in_array($date, $feastends) || (in_array($date, bg_get_date_by_rule('feastendCandlemas', $year)) && $wd == 7)) && $event['level'] == 3) {
+					} elseif ($event['level'] == 3 && 
+							(in_array($date, $feastends) || (in_array($date, bg_get_date_by_rule('feastendCandlemas', $year)) && $wd == 7))) {
 						$event['title'] .= ' '.sprintf(_('(перенос с %s ст.ст.)'), $old);
 						$newdate = date ('Y-m-d', strtotime($date.'- 1 days'));
 						if (!is_array($data[$newdate]['events'])) $data[$newdate]['events'] = array();
@@ -324,7 +348,7 @@ function bg_getDayEvents ($year, $events) {
 				// - предпразднство Благовещения
 				} elseif (!@is_blank($festivity_ind) &&  $festivity_subtype == 'prefeast'&& in_array($date, bg_get_date_by_rule('03-23;03-24', $year))) {
 					
-				// 2. Светлая седмица, Лаз. СБ и Нед. Ваий, Суббота Акафиста, День Всех СВятых - можно присоединить только бдение.
+				// 2. Светлая седмица, Лаз. СБ и Нед. Ваий, Суббота Акафиста, День Всех Святых - можно присоединить только бдение.
 				} elseif (in_array($date, bg_get_date_by_rule('0--15;0--8,0--7;0-1,0-6;0-56', $year)) && $event['level'] > 2 && $event['subtype'] != 'triod') {
 				
 				// 3.	Отдания праздников (14 янв., отдание Сретения, отдание Преполовения, Пасхи, Вознесения, Пятидесятницы, 13, 23 авг., 12, 21 сен., 31 дек.), 
@@ -369,33 +393,6 @@ function bg_getDayEvents ($year, $events) {
 				$icon_title = $event['title'];
 				$icon = $event['imgs'][0];
 			}
-		// Перпразднство Благовещения
-		} elseif (!@is_blank($festivity_ind) &&  $festivity_subtype == 'prefeast'
-				&& in_array($date, bg_get_date_by_rule('03-23;03-24', $year))) {
-			$main_ind = $festivity_ind;
-			$event = $value['events'][$festivity_ind];
-			$main_level = $event['level'];
-			$main_type = $event['type'];
-			$main_subtype = $event['subtype'];
-			$main_feast_type = $event['feast_type'];
-			$main_rank = 0;
-			if (!empty($event['imgs'])) {
-				$icon_title = $event['title'];
-				$icon = $event['imgs'][0];
-			}
-		// Ср и Пт 4-й седмицы (поклонение Кресту)
-		} elseif (in_array($date, $cross_worship)) {
-			$main_ind = $special_ind;
-			$event = $value['events'][$special_ind];
-			$main_level = $event['level'];
-			$main_type = $event['type'];
-			$main_subtype = $event['subtype'];
-			$main_feast_type = $event['feast_type'];
-			$main_rank = 0;
-			if (!empty($event['imgs'])) {
-				$icon_title = $event['title'];
-				$icon = $event['imgs'][0];
-			}
 						
 		// Дни Страстной седмицы - главный праздник
 		} elseif (in_array($date, $holy_week)) {
@@ -413,6 +410,49 @@ function bg_getDayEvents ($year, $events) {
 
 		// Дни Светлой седмицы - главный праздник
 		} elseif (in_array($date, $bright_week)) {
+			$main_ind = $special_ind;
+			$event = $value['events'][$special_ind];
+			$main_level = $event['level'];
+			$main_type = $event['type'];
+			$main_subtype = $event['subtype'];
+			$main_feast_type = $event['feast_type'];
+			$main_rank = 0;
+			if (!empty($event['imgs'])) {
+				$icon_title = $event['title'];
+				$icon = $event['imgs'][0];
+			}
+			
+		// Перпразднство Благовещения, кроме Страстной и Светлой седмиц
+		} elseif (!@is_blank($festivity_ind) &&  $festivity_subtype == 'prefeast'
+				&& in_array($date, bg_get_date_by_rule('03-23;03-24', $year))) {
+			$main_ind = $festivity_ind;
+			$event = $value['events'][$festivity_ind];
+			$main_level = $event['level'];
+			$main_type = $event['type'];
+			$main_subtype = $event['subtype'];
+			$main_feast_type = $event['feast_type'];
+			$main_rank = 0;
+			if (!empty($event['imgs'])) {
+				$icon_title = $event['title'];
+				$icon = $event['imgs'][0];
+			}
+
+		// Ср и Пт 4-й седмицы (поклонение Кресту)
+		} elseif (in_array($date, $cross_worship)) {
+			$main_ind = $special_ind;
+			$event = $value['events'][$special_ind];
+			$main_level = $event['level'];
+			$main_type = $event['type'];
+			$main_subtype = $event['subtype'];
+			$main_feast_type = $event['feast_type'];
+			$main_rank = 0;
+			if (!empty($event['imgs'])) {
+				$icon_title = $event['title'];
+				$icon = $event['imgs'][0];
+			}
+						
+		// Преполовиние Пасхи, отдания Преполовения и Пасхи
+		} elseif (in_array($date, bg_get_date_by_rule('0-24;0-31;0-38', $year))) {
 			$main_ind = $special_ind;
 			$event = $value['events'][$special_ind];
 			$main_level = $event['level'];
@@ -548,11 +588,15 @@ function bg_getDayEvents ($year, $events) {
 		
 		if (!empty($main_level) && !empty($second_level) && $main_level > $second_level ) {
 			$level = $second_level;
-			$feast_type = $second_feast_type;
 		} else {
 			$level = $main_level;
+		}
+		if (!empty($main_feast_type) && !empty($second_feast_type) && $main_feast_type > $second_feast_type ) {
+			$feast_type = $second_feast_type;
+		} else {
 			$feast_type = $main_feast_type;
 		}
+
 
 		// Добавляем в БД основные параметры дня
 		$data[$date]['festivity_ind'] = $festivity_ind ?? '';		// Пред-/Попразднство (индекс)
@@ -595,8 +639,29 @@ function bg_getDayEvents ($year, $events) {
 	
 	// Рядовые чтения	
 	foreach ($data as $date => $value) {
+		$data = bg_transfer_readings ($data, $date);
+		$data[$date] = array_slice($data[$date], 1, count($data[$date])-1, true) + array('events' => $data[$date]['events']);
+	}
+
+	return $data;
+}
+
+
+/*******************************************************************************
+
+	Функция переносит рядовые чтения в текущем году в указанную дату
+
+		$data - Календарь событий года
+		$date - текущая дата
+		
+*******************************************************************************/  
+function bg_transfer_readings ($data, $date) {
+	
 		
 		$readings = array();
+		
+		// Названия перенесённых рядовых чтений
+		$wd_name = [_("за понедельник"),_("за вторник"),_("за среду"),_("за четверг"),_("за пятницу"),_("за субботу"),_("за Неделю")];
 		
 		list($y, $m, $d) = explode('-', $date);
 		$wd = date("N",strtotime($date));
@@ -614,10 +679,14 @@ function bg_getDayEvents ($year, $events) {
 		$wd_by = date("N",strtotime($before_yesterday));
 		
 		$or = new OrderedReadings();
-		if (($data[$date]['festivity_subtype'] != 'afterfeast' || 									// НЕ попразднство, 
-			($data[$date]['day_type'] == 'weekend' && $data[$date]['day_subtype'] == 'sunday')) &&	// кроме Недель по РХ и Богоявлению
-			($date < bg_get_new_date ('0--48', $y) || bg_get_new_date ('0-49', $y) < $date) ) { 	// Только в период Октоиха 
-																									// Если сегодня:
+
+		// ПЕРЕНОС РЯДОВЫХ ЧТЕНИЙ
+		if (($date < bg_get_new_date ('0--48', $y) || bg_get_new_date ('0-49', $y) < $date) 		// Только в период Октоиха 
+// Не знаю ради чего это написали, но в случае праздника в Пн (с переносом чтений на Вт) - это не верно!
+//			&& ($data[$date]['festivity_subtype'] != 'afterfeast' || 									// и НЕ попразднство, 
+//			($data[$date]['day_type'] == 'weekend' && $data[$date]['day_subtype'] == 'sunday'))			// кроме Недель по РХ и Богоявлению
+		 ) {
+																								// Если сегодня:
 			if (!($data[$date]['main_level'] == 0 && $data[$date]['main_feast_type'] == '1') && 	// НЕ господский в любой день,
 				!($data[$date]['main_level'] <= 2 && $wd < 7) &&									// НЕ Великий и Бденный в будни,
 				!(in_array($date, $newyear)  && $wd < 7) &&											// НЕ Новолетие в будни,
@@ -625,32 +694,35 @@ function bg_getDayEvents ($year, $events) {
 
 			// Проверяем переносы рядовых чтений на сегодня
 
-				// Вчера Великий или бденный праздник и сегодня вторник
+				// Сегодня Вт-Сб и вчера Великий или бденный праздник
 				// или со вторника по субботу и позавчера Великий или бденный праздник
-				if (!empty($data[$yesterday]) && 															// Вчера: 
-					(($data[$yesterday]['main_level'] == 0 && $data[$yesterday]['main_feast_type'] == '1') || 	// Господский,
-						($data[$yesterday]['main_level'] <= 2 && $wd_y < 7) ||									// или Великий и Бденный в будни
-						(in_array($yesterday, $newyear)  && $wd_y < 7) ||										// или Новолетие в будни,
-						$data[$yesterday]['main_type'] == 'eve') &&												// или Навечерие
+				if ((in_array($wd, [2,3,4,5,6]) && !empty($data[$yesterday]) && 									// Сегодня Вт-Сб и вчера: 
+					 (($data[$yesterday]['main_level'] == 0 && $data[$yesterday]['main_feast_type'] == '1') || 			// Господский,
+					 ($data[$yesterday]['main_level'] <= 2 && $wd_y < 7) ||												// или Великий и Бденный в будни
+					 (in_array($yesterday, $newyear)  && $wd_y < 7) ||													// или Новолетие в будни,
+					 $data[$yesterday]['main_type'] == 'eve')) ) {														// или Навечерие
+					
+					if ($wd == 2 ||																							// Сегодня Вт	
+						(in_array($wd, [3,4,5,6]) && !empty($data[$before_yesterday]) && 										// или сегодня Ср,Чт,Пт,Сб и позавчера:
+						 (($data[$before_yesterday]['main_level'] == 0 && $data[$before_yesterday]['main_feast_type'] == '1') ||	// Господский,
+						 ($data[$before_yesterday]['main_level'] <= 2 && $wd_by < 7) ||												// или Великий или Бденный в будни
+						 (in_array($before_yesterday, $newyear) && $wd_by < 7) ||													// или Новолетие в будни,
+						 $data[$before_yesterday]['main_type'] == 'eve'))) {														// или Навечерие
+					
+							$readings[] = (array) $or->bg_day_readings ($yesterday, $wd_name[$wd_y-1]);
 
-					($wd == 2 || 																				// и сегодня Вторник
-					(in_array($wd, [2,3,4,5,6]) && 																		// или сегодня Вт,Ср,Чт,Пт,Сб
-					!empty($data[$before_yesterday]) && 																// и позавчера: 
-					(($data[$before_yesterday]['main_level'] == 0 && $data[$before_yesterday]['main_feast_type'] == '1') || // Господский,
-						($data[$before_yesterday]['main_level'] <= 2 && $wd_by < 7) ||										// или Великий или Бденный в будни
-						(in_array($before_yesterday, $newyear) && $wd_by < 7) ||										// или Новолетие в будни,
-						$data[$before_yesterday]['main_type'] == 'eve')))) {												// или Навечерие
-				
-					$readings[] = (array) $or->bg_day_readings ($yesterday, $wd_name[$wd_y-1]);
+					} elseif ($wd == 6 && $data[$date]['main_level'] <= 2) {
+						$readings[] = (array) $or->bg_day_readings ($date, _("рядовое"));					
+					}
 				}
-
+					 
 				// Рядовые чтений на сегодня
 				$ordinary = (array) $or->bg_day_readings ($date, _("рядовое"));
 				// Рядовые чтений отменяются: 
 				//  - в Недели пред РХ (отцов и праотцов)
 				if (($data[$date]['day_type'] == 'weekend' && $data[$date]['day_subtype'] == 'sunday') ||	
 				//  - по Чт и Сб в день  Обновления Храма Гроба Господня
-					(in_array($date, $renovation) && in_array($wd, [4,6]))) { 
+					(in_array($date, $renovation) && in_array($wd, [4,6]) && $data[$yesterday]['main_level'] > 2)) { 
 					$ordinary['apostle'] = '';
 					$ordinary['gospel'] = '';
 				}
@@ -663,7 +735,7 @@ function bg_getDayEvents ($year, $events) {
 					(($data[$tomorrow]['main_level'] == 0 && $data[$tomorrow]['main_feast_type'] == '1') || 		// Господский,
 						($data[$tomorrow]['main_level'] <= 2 && $wd_t < 7) ||										// или Великий или Бденный в будни
 						(in_array($tomorrow, $newyear) && $wd_t < 7) ||												// или Новолетие
-						(in_array($tomorrow, $renovation) && in_array($wd_t, [4,6])) ||								// или Обновление в Чт и Сб
+						(in_array($tomorrow, $renovation) && in_array($wd_t, [4,6]) && $data[$date]['main_level'] > 2) ||	// или Обновление в Чт и Сб
 						$data[$tomorrow]['main_type'] == 'eve')) {													// или Навечерие
 					
 					$readings[] = (array) $or->bg_day_readings ($tomorrow, $wd_name[$wd_t-1]);
@@ -675,7 +747,15 @@ function bg_getDayEvents ($year, $events) {
 						$data[$tomorrow]['main_type'] == 'eve') ) {													// или Навечерие
 				$readings[] = (array) $or->bg_day_readings ($date, _("рядовое"));					
 
-			} else $readings = array();																				// ИНАЧЕ рядовые чтения отменяются
+			} elseif ($data[$date]['main_level'] <= 2 && $wd == 6 && !empty($data[$yesterday]) && 					// Сегодня Великий или Бденный, Сб, и Вчера:
+					(($data[$yesterday]['main_level'] == 0 && $data[$yesterday]['main_feast_type'] == '1') || 		// Господский,
+						($data[$yesterday]['main_level'] <= 2 && $wd_y < 7) ||										// или Великий и Бденный в будни
+						$data[$yesterday]['main_type'] == 'eve') ) {												// или Навечерие
+				$readings[] = (array) $or->bg_day_readings ($date, _("рядовое"));					
+
+			} else {
+				$readings = array();																				// ИНАЧЕ рядовые чтения отменяются
+			}
 			
 		} else $readings[] = (array) $or->bg_day_readings ($date, _("рядовое"));
 		
@@ -685,12 +765,10 @@ function bg_getDayEvents ($year, $events) {
 				$data[$date]['ordinary_readings'] = array();	// рядовые чтения отменяются
 		else 
 			$data[$date]['ordinary_readings'] = $readings;		// Рядовые чтения
-		$data[$date] = array_slice($data[$date], 1, count($data[$date])-1, true) + array('events' => $data[$date]['events']);
-		
-	}
 
 	return $data;
 }
+
 
 /*******************************************************************************
 

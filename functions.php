@@ -92,6 +92,11 @@ function bg_get_date_by_rule ($rules, $year) {
 			if (count($fn) > 1) $rules_array[0] = $fn[0]($year, $fn[1]);
 			else $rules_array[0] = $fn[0]($year);
 			if (empty($rules_array[0])) return array(); 
+		} elseif (count($fn) > 1) {
+			$date0 = bg_get_new_date ($fn[0], $year);
+			$date1 = bg_get_new_date ($fn[1], $year);
+			if ($date0 == $date1) $dates_array[0] = $date0;
+			return $dates_array;
 		} else $rules_array[0] = $rules;
 	} else $rules_array = $rules;
 
@@ -297,6 +302,7 @@ function afterfeastCandlemas ($year, $d = '') {
 	$dd = -bg_date_easter_dif($date, $year);
 	
 	$afterfeast = [
+/*
 		'65' => '02-03,02-08',
 		'64' => '02-03,02-07',
 		'63' => '02-03,02-06',
@@ -311,6 +317,22 @@ function afterfeastCandlemas ($year, $d = '') {
 		'54' => '02-04',
 		'53' => '02-03',
 		'52' => '02-04',
+		'51' => '02-03'
+*/
+		'65' => '02-03,02-08',
+		'64' => '02-03,02-07',
+		'63' => '02-03,02-06',
+		'62' => '02-03,02-05',
+		'61' => '02-03,02-04',
+		'60' => '02-03,02-07',
+		'59' => '02-03,02-06',
+		'58' => '02-04,02-05',
+		'57' => '02-03,02-04',
+		'56' => '02-03,02-05',
+		'55' => '02-03,02-04',
+		'54' => '02-03,02-05',
+		'53' => '02-03,02-04',
+		'52' => '02-03,02-04',
 		'51' => '02-03'
 	];
 	
@@ -330,6 +352,7 @@ function afterfeastCandlemas ($year, $d = '') {
 			}
 		} else $rule = $afterfeast[$dd];
 	}
+	
 	return $rule;
 }
 

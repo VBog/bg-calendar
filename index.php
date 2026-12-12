@@ -57,7 +57,7 @@
 	.footer {
 		width: 100%; 
 		text-align:left;
-		font-size: 80%;
+		font-size: 60%;
 		color: #333;
 	}
 	details {
@@ -187,7 +187,7 @@
 </style>
 </head>
 <body>
-<div class="container">
+<div id="container" class="container">
 <section class="main">
 <?php
 /*
@@ -328,7 +328,7 @@ for ($i=1; $i<6; $i++) {
 		if (!empty($desc)) {
 			foreach ($descriptions[$desc] as $description) {
 				$text .= '<h4>'.$description['title'].'</h4>';			// Заголовок Жития
-				$text .= '<p>'.$description['text'].'</p>';				// Текст Жития
+				$text .= '<p>'.str_replace('\r\n', '<br>', $description['text']).'</p>';				// Текст Жития
 			}
 	?>
 		<hr>
@@ -435,10 +435,10 @@ for ($i=1; $i<6; $i++) {
 	}
 ?>		
 	</div>
+	<input id="bg_worships" type="button" value="<?php echo _("Богослужения"); ?>">
 <!-- Завершение страницы -->	
 <div class="footer">
-	<input id="bg_worships" type="button" value="<?php echo _("Богослужения"); ?>">
-	<p>Версия 3.15 от 14.01.2026</p>
+	<p>Версия 3.16 от 12.12.2026</p>
 </div>	
 </section>
 </div>
@@ -577,7 +577,7 @@ for ($i=1; $i<6; $i++) {
 	
 *******************************************************************************/
 	var startX;
-	var element = document.getElementById('calendar');
+	var element = document.getElementById('container');
 	var lastTouchEnd = 0;
 
 	element.addEventListener('touchstart', (e) => {

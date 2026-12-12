@@ -137,6 +137,10 @@ function bg_getFood ($date) {
 	} elseif ($date == bg_get_new_date ('0--48', $y)) {
 		return $fastType[1].'. '.$foodKind[7];
 
+	// Первая седмица Великого поста
+	} elseif ($date < bg_get_new_date ('0--43', $y)) {
+		return $fastType[1].'. '.$foodKind[6];
+
 	// Великий пост
 	} elseif ($date < bg_get_new_date ('0--8', $y)) {
 		// Благовещение
@@ -156,7 +160,8 @@ function bg_getFood ($date) {
 
 	// Страстная седмица
 	} elseif ($date < bg_get_new_date ('0-0', $y)) {
-		if ($wd == 5) return $fastType[1].'. '.$foodKind[7];
+		if ($date == bg_get_new_date ('03-25', $y)) return $fastType[1].'. '.$foodKind[4];
+		elseif ($wd == 5) return $fastType[1].'. '.$foodKind[7];
 		elseif ($wd == 6) return $fastType[1].'. '.$foodKind[5];
 		else return $fastType[1].'. '.$foodKind[6];
 

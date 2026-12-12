@@ -181,7 +181,7 @@
 		"level": 8,
 		"priority": 0,
 		"type": "triod",
-		"subtype": "",
+		"subtype": "subtriod",
 		"feast_type": "1",
 		"church_type": "",
 		"forename": "",
@@ -262,7 +262,7 @@
 		"level": 8,
 		"priority": 0,
 		"type": "triod",
-		"subtype": "",
+		"subtype": "subtriod",
 		"feast_type": "1",
 		"church_type": "",
 		"forename": "",
@@ -1180,7 +1180,7 @@
 		"priority": 0,
 		"type": "event",
 		"subtype": "triod",
-		"feast_type": "3",
+		"feast_type": "1",
 		"church_type": "",
 		"forename": "служба Креста",
 		"name": "",
@@ -1191,7 +1191,7 @@
 		"blessed": false,
 		"minea_id": 19269,
 		"taks": [],
-		"rule": "0--27,0--27|03-23",
+		"rule": "03-23=0--27",
 		"id_list": "",
 		"imgs": [],
 		"readings": [],
@@ -1215,7 +1215,7 @@
 		"blessed": false,
 		"minea_id": 19273,
 		"taks": [],
-		"rule": "0--27,0--27|03-21",
+		"rule": "03-21=0--27",
 		"id_list": "",
 		"imgs": [],
 		"readings": [],
@@ -2075,7 +2075,7 @@
 		"name": "",
 		"sanctity": "",
 		"gender": "male",
-		"dual_worship": 0,
+		"dual_worship": 8,
 		"common_tropar": false,
 		"blessed": true,
 		"minea_id": "7366",
@@ -2418,7 +2418,7 @@
 		"name": "",
 		"sanctity": "",
 		"gender": "male",
-		"dual_worship": 0,
+		"dual_worship": 8,
 		"common_tropar": false,
 		"blessed": true,
 		"minea_id": "7392",
@@ -2863,7 +2863,7 @@
 		"level": 0,
 		"priority": 0,
 		"type": "event",
-		"subtype": "",
+		"subtype": "triod",
 		"feast_type": "1",
 		"church_type": "10",
 		"forename": "Антипасхи",
@@ -3059,30 +3059,6 @@
 		"priority": 0,
 		"type": "triod",
 		"subtype": "sunday",
-		"feast_type": "1",
-		"church_type": "",
-		"forename": "святых жен-мироносиц",
-		"name": "",
-		"sanctity": "",
-		"gender": "",
-		"dual_worship": 0,
-		"common_tropar": false,
-		"blessed": false,
-		"minea_id": "7437",
-		"taks": [],
-		"rule": "0-14",
-		"id_list": "h160",
-		"imgs": [],
-		"readings": [],
-		"id": 100870
-	},
-	{
-		"title": "Святых жен-мироносиц: Мари́и Магдалины, Мари́и Клеоповой, Саломи́и, Иоа́нны, Ма́рфы и Мари́и, Суса́нны и иных; правв. Ио́сифа Аримафейского и Никоди́ма (переходящее празднование в Неделю 3-ю по Пасхе)",
-		"translation": "",
-		"level": 6,
-		"priority": 1,
-		"type": "event",
-		"subtype": "",
 		"feast_type": "3",
 		"church_type": "33",
 		"forename": "святых жен-мироносиц: Мари́и Магдалины, Мари́и Клеоповой, Саломи́и, Иоа́нны, Ма́рфы и Мари́и, Суса́нны и иных, правв. Ио́сифа Аримафейского и Никоди́ма",
@@ -3092,7 +3068,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "9417",
+		"minea_id": "7437",
 		"taks": [
 			{
 				"id": 4103,
@@ -3100,15 +3076,6 @@
 				"text": "Мироно́сицам жена́м при гро́бе предста́в А́нгел, вопия́ше:/ ми́ра ме́ртвым суть прили́чна/ Христо́с же истле́ния яви́ся чуждь./ Но возопи́йте: воскре́се Госпо́дь,// подая́й ми́рови ве́лию ми́лость.",
 				"title": "Тропарь Недели жен-мироносиц",
 				"voice": "2",
-				"saint_id": 5855,
-				"group_tropar": 0
-			},
-			{
-				"id": 2029,
-				"type": "Тропарь",
-				"text": "Христу́, нас ра́ди от Де́вы ро́ждшемуся,/ честна́я Магдали́но Мари́е, после́довала еси́,/ Того́ оправда́ния и зако́ны храня́щи./ Те́мже днесь всесвяту́ю твою́ па́мять пра́зднующе,/ грехо́в разреше́ние// моли́твами твои́ми прие́млем.",
-				"title": "Тропарь равноапостольной Марии Магдалине, мироносице",
-				"voice": "1",
 				"saint_id": 5855,
 				"group_tropar": 0
 			},
@@ -3122,11 +3089,96 @@
 				"group_tropar": 0
 			},
 			{
-				"id": 2030,
+				"id": 2027,
 				"type": "Кондак",
-				"text": "Предстоя́щи, пресла́вная, у Креста́ Спа́сова со ины́ми мно́гими,/ и Ма́тери Госпо́дни состра́ждущи, и сле́зы точа́щи,/ сие́ в похвалу́ приноша́ше глаго́лющи:/ что сие́ есть стра́нное чу́до?/ Содержа́й всю тварь, пострада́ти изво́ли.// Сла́ва держа́ве Твое́й.",
-				"title": "Кондак равноапостольной Марии Магдалине, мироносице",
-				"voice": "3",
+				"text": "Ра́доватися мироно́сицам повеле́л еси́,/ плач прама́тере Е́вы утоли́л еси́/ воскресе́нием Твои́м, Христе́ Бо́же,/ апо́столом же Твои́м пропове́дати повеле́л еси́:// Спас воскре́се от гро́ба.",
+				"title": "Кондак Недели жен-мироносиц",
+				"voice": "2",
+				"saint_id": 5855,
+				"group_tropar": 0
+			}
+		],
+		"rule": "0-14",
+		"id_list": "h160,s5855,s6031,s6026,s6343,s6085,s5853,s5879,s3017,s948",
+		"imgs": [
+			"icons-of-saints/5855/p1ain01t10kg61e4khpt1d163djb.png",
+			"icons-of-saints/5855/p1dftgck9m1vbb10c61vndvjj9733.jpg",
+			"icons-of-saints/5855/p1aoqrr93nn478cli6krse1k0i3.png",
+			"icons-of-saints/5855/p1ain01t0v1vb937o1ebq16j4qa49.png",
+			"icons-of-saints/5855/p1ain01t0u5ghhm8106mceh196t8.png",
+			"icons-of-saints/5855/p1ain01t0u1m2n1qog1on8msogou7.png",
+			"icons-of-saints/5855/p1ain01t0t1h9f1g6sqnl1lq111nk6.png",
+			"icons-of-saints/5855/p1ain01t0t1d3a1nevh3d1b6kvgd5.jpg",
+			"icons-of-saints/5855/p1ain01t0sgou1ra3au21cav12ve4.jpg",
+			"icons-of-saints/5855/p1ain01t0sh4nodc1ooe1s3p24i3.jpg",
+			"icons-of-saints/5855/42b87de769867cae2481819f5b2c2e1d.jpg",
+			"icons-of-saints/5855/7400a9de2ae6af4606ccbadd1ea9bdaf.jpg",
+			"icons-of-saints/6031/p1aimv87s41rg4u3s7cuor31g1b3.png",
+			"icons-of-saints/6031/p1aimv87s5vi5j2m5lh1l74dh14.png",
+			"icons-of-saints/6031/p1aimv87s5m5upbcg1ijgnue6.png",
+			"icons-of-saints/6031/p1aimv87s53ak1fr51dcc14shf5k5.png",
+			"icons-of-saints/6026/p1e7al5spq19q1ht3m63l491vdl4.jpg",
+			"icons-of-saints/6026/p1e7al5spn7dv17n1lngagoa803.jpg",
+			"icons-of-saints/6343/p1e7amnnoknccvnjocc1eecpl54.jpg",
+			"icons-of-saints/6343/p1e7amnnojnjr1jnq98igav6p3.jpg",
+			"icons-of-saints/6343/p1ecqa7vqo1tt8c6jggphuv43u3.jpg",
+			"icons-of-saints/6343/p1ecq9ufjf18vu3cdrbk1r1ncnh3.jpg",
+			"icons-of-saints/6343/p190gufkqlg14ir519h61mmb1acv5.jpg",
+			"icons-of-saints/6343/p1aimtttvh1tjrki6bude11ark4.jpg",
+			"icons-of-saints/6343/p1an2da5nj1ja48n9c1e1jtvie93.png",
+			"icons-of-saints/6343/p1aimtttvije57bed510rq13up5.png",
+			"icons-of-saints/6085/p1e7aol089dvk16mu9kg1reo109g3.jpg",
+			"icons-of-saints/6085/p1e7ao3sh1snn1fuc1oj111n01vec4.jpg",
+			"icons-of-saints/6085/p1ain07543rir10vr1e4ieug1b2b3.png",
+			"icons-of-saints/6085/p1ain0coet1i93l871r4e7su9et3.png",
+			"icons-of-saints/5853/p1e7atd1tcqpmakr11p3dac19pf4.jpg",
+			"icons-of-saints/5853/p1e7atoc8p1371rfk13isn4jmj53.jpg",
+			"icons-of-saints/5853/p1e7atd1tdulrcqq8qmlj518uo6.jpg",
+			"icons-of-saints/5853/p1e7atpq2i8j7a3315o117k317h65.jpg",
+			"icons-of-saints/5879/p1e7auet78pie1nq7qc8132u1m6k3.jpg",
+			"icons-of-saints/5879/p1ain14qf91tnuq1tmj91uslucg3.png",
+			"icons-of-saints/3017/p1e7av1p1q8ljg9618mf1o4pbq93.jpg",
+			"icons-of-saints/3017/p1aimu97dc1efb48j1ksb12t9i04.png",
+			"icons-of-saints/3017/p1aimu97db49q1ic55ht86k1ffg3.png",
+			"icons-of-saints/3017/p1aimucib3vnioli14o4isnsjv3.png",
+			"icons-of-saints/948/p1e1cd8jtu7fo15m1algn6m1m563.jpg"
+		],
+		"readings": [],
+		"id": 100870
+	},
+	{
+		"title": "Святых жен-мироносиц: Мари́и Магдалины, Мари́и Клеоповой, Саломи́и, Иоа́нны, Ма́рфы и Мари́и, Суса́нны и иных; правв. Ио́сифа Аримафейского и Никоди́ма (переходящее празднование в Неделю 3-ю по Пасхе)",
+		"translation": "",
+		"level": 7,
+		"priority": 0,
+		"type": "event",
+		"subtype": "triod",
+		"feast_type": "3",
+		"church_type": "33",
+		"forename": "святых жен-мироносиц: Мари́и Магдалины, Мари́и Клеоповой, Саломи́и, Иоа́нны, Ма́рфы и Мари́и, Суса́нны и иных, правв. Ио́сифа Аримафейского и Никоди́ма",
+		"name": "Мария,Мария,Саломия,Иоанна,Марфа,Мария,Сусанна,Иосиф,Никодим",
+		"sanctity": "апп.",
+		"gender": "female",
+		"dual_worship": 0,
+		"common_tropar": false,
+		"blessed": false,
+		"minea_id": "",
+		"taks": [
+			{
+				"id": 4103,
+				"type": "Тропарь",
+				"text": "Мироно́сицам жена́м при гро́бе предста́в А́нгел, вопия́ше:/ ми́ра ме́ртвым суть прили́чна/ Христо́с же истле́ния яви́ся чуждь./ Но возопи́йте: воскре́се Госпо́дь,// подая́й ми́рови ве́лию ми́лость.",
+				"title": "Тропарь Недели жен-мироносиц",
+				"voice": "2",
+				"saint_id": 5855,
+				"group_tropar": 0
+			},
+			{
+				"id": 4622,
+				"type": "Ин тропарь",
+				"text": "Благообра́зный Ио́сиф с дре́ва снем Пречи́стое Твое́ те́ло,/ плащани́цею чи́стою обви́в,/ и благоуха́ньми во гро́бе но́ве закры́в положи́;/ но тридне́вен воскре́сл еси́, Го́споди,// подая́й ми́рови ве́лию ми́лость.",
+				"title": "Ин тропарь Недели жен-мироносиц",
+				"voice": "2",
 				"saint_id": 5855,
 				"group_tropar": 0
 			},
@@ -3136,33 +3188,6 @@
 				"text": "Ра́доватися мироно́сицам повеле́л еси́,/ плач прама́тере Е́вы утоли́л еси́/ воскресе́нием Твои́м, Христе́ Бо́же,/ апо́столом же Твои́м пропове́дати повеле́л еси́:// Спас воскре́се от гро́ба.",
 				"title": "Кондак Недели жен-мироносиц",
 				"voice": "2",
-				"saint_id": 5855,
-				"group_tropar": 0
-			},
-			{
-				"id": 2795,
-				"type": "Величание",
-				"text": "Велича́ем тя,/ мироно́сице свята́я равноапо́стольная Мари́е Магдали́но,/ и чтим боле́зни и труды́ твоя́,/ и́миже труди́лася еси́/ во благове́стии Христо́ве.",
-				"title": "Величание равноапостольной Марии Магдалине, мироносице",
-				"voice": "",
-				"saint_id": 5855,
-				"group_tropar": 0
-			},
-			{
-				"id": 4101,
-				"type": "Молитва",
-				"text": "О, свята́я мироно́сице, равноапо́стольная Магдали́но Мари́е! Ты те́плою любо́вию свое́ю ко Христу́ Бо́гу попра́ла еси́ злы́я ко́зни вра́жия и обрела́ еси́ бесце́нный би́сер Христа́, и дости́гла еси́ Ца́рства Небе́снаго. Сего́ ра́ди к тебе́ припа́даю и умиле́нною душе́ю и сокруше́нным се́рдцем вопию́ ти, аз недосто́йный: при́зри с высоты́ Небе́сныя на мя, бори́маго грехо́вными искуше́нии, виждь, коль мно́гими грехи́ и бе́дами на всяк день враг запина́ет мя, ища́ мое́й поги́бели. Сла́вная и всехва́льная учени́це Христо́ва Мари́е! Умоли́ возлю́бленного тобо́ю и возлюби́вшаго тебя́ Христа́ Бо́га, да пода́ст ми оставле́ние мно́гих мои́х прегреше́ний, укрепи́т мя благода́тию Свое́ю тре́звенно и бо́дренно ше́ствовати путе́м святы́х за́поведей Его́ и да соде́лает мя благоуха́нный храм Ду́ха Свята́го, да та́ко в ми́ре непосты́дно сконча́ю многотру́дное житие́ мое́ на земли́ и вселю́ся в све́тлыя и блаже́нныя оби́тели рая́ Небе́снаго, иде́же ты со все́ми святы́ми вы́ну ра́достно славосло́виши Единосу́щную Тро́ицу, Отца́ и Сы́на и Ду́ха Всесвята́го. Ами́нь.",
-				"title": "Молитва иная равноапостольной Марии Магдалине, мироносице",
-				"voice": "",
-				"saint_id": 5855,
-				"group_tropar": 0
-			},
-			{
-				"id": 2031,
-				"type": "Молитва",
-				"text": "О, свята́я мироно́сице и всехва́льная равноапо́стольная Христо́ва учени́це Магдали́но Мари́е! К тебе́, я́ко ве́рней и мо́щней о нас к Бо́гу хода́таице, гре́шнии и недосто́йнии, ны́не усе́рдно прибега́ем и в сокруше́нии серде́ц на́ших мо́лимся. Ты в житии́ свое́м стра́шныя ко́зни бесо́вския испыта́ла еси́, но благода́тию Христо́вою я́вно тех свободи́лася еси́, и нас моли́твами твои́ми от се́ти бесо́вския изба́ви, да вы́ну во всем житии́ на́шем де́лом, сло́вом, мы́слию и та́йными помышле́нии серде́ц на́ших ве́рно послу́жим еди́ному Свято́му Влады́це Бо́гу, я́коже Тому́ обеща́лися есмы́. Ты па́че всех благ земны́х сладча́йшаго Го́спода Иису́са возлюби́ла еси́ и Тому́ чрез все житие́ до́бре после́довала еси́, Боже́ственными уче́нии Его́ и благода́тию не то́кмо свою́ ду́шу пита́ющи, но и мно́жество люде́й от тьмы язы́ческия ко Христу́ чу́дному све́ту приводя́щи; то ве́дуще, про́сим тя: испроси́ нам у Христа́ Бо́га благода́ть просвеща́ющую и освяща́ющую, да, е́ю осеня́еми, преуспева́ем в ве́ре и благоче́стии, в по́двизех любве́ и самоотверже́ния, да неле́ностно тщи́мся служи́ти бли́жним в их ну́ждах духо́вных и теле́сных, па́мятующе приме́р твоего́ человеколю́бия. Ты, свята́я Мари́е, бо́дренно благода́тию Бо́жиею протекла́ еси́ житие́ на земли́ и ми́рно отшла́ еси́ во оби́тели Небе́сныя, моли́ Христа́ Спа́са, да моли́твами твои́ми сподо́бит нас непреткнове́нно соверши́ти стра́нствие на́ше в сей юдо́ли пла́ча и в ми́ре и покая́нии сконча́ти живо́т наш, да та́ко и в свя́тости на земли́ пожи́вше, ве́чныя блаже́нныя жи́зни на Небеси́ сподо́бимся и та́мо с тобо́ю и все́ми святы́ми вку́пе вы́ну восхва́лим Тро́ицу Неразде́льную, воспои́м Еди́но Божество́, Отца́ и Сы́на и Ду́ха Всесвята́го, во ве́ки веко́в. Ами́нь.",
-				"title": "Молитва равноапостольной Марии Магдалине, мироносице",
-				"voice": "",
 				"saint_id": 5855,
 				"group_tropar": 0
 			}
@@ -3212,12 +3237,7 @@
 			"icons-of-saints/3017/p1aimucib3vnioli14o4isnsjv3.png",
 			"icons-of-saints/948/p1e1cd8jtu7fo15m1algn6m1m563.jpg"
 		],
-		"readings": {
-			"title": "апп.",
-			"morning": "",
-			"apostle": "1Кор.9:2-12",
-			"gospel": "Лк.8:1-3"
-		},
+		"readings": [],
 		"id": 100880
 	},
 	{
@@ -3437,36 +3457,12 @@
 		"id": 100970
 	},
 	{
-		"title": "Среда 4-й седмицы по Пасхе",
-		"translation": "",
-		"level": 8,
-		"priority": 0,
-		"type": "triod",
-		"subtype": "",
-		"feast_type": "1",
-		"church_type": "",
-		"forename": "",
-		"name": "",
-		"sanctity": "",
-		"gender": "",
-		"dual_worship": 0,
-		"common_tropar": false,
-		"blessed": false,
-		"minea_id": "7484",
-		"taks": [],
-		"rule": "0-24",
-		"id_list": "",
-		"imgs": [],
-		"readings": [],
-		"id": 100975
-	},
-	{
-		"title": "Преполовение Пятидесятницы",
+		"title": "Среда 4-й седмицы по Пасхе. Преполовение Пятидесятницы",
 		"translation": "",
 		"level": 4,
 		"priority": 1,
-		"type": "event",
-		"subtype": "triod",
+		"type": "triod",
+		"subtype": "",
 		"feast_type": "1",
 		"church_type": "",
 		"forename": "преполовения Пятидесятницы",
@@ -3560,31 +3556,7 @@
 		"id": 101000
 	},
 	{
-		"title": "Попразднство Преполовения",
-		"translation": "",
-		"level": 8,
-		"priority": 1,
-		"type": "festivity",
-		"subtype": "afterfeast",
-		"feast_type": "1",
-		"church_type": "",
-		"forename": "попразднства Преполовения",
-		"name": "",
-		"sanctity": "",
-		"gender": "",
-		"dual_worship": 0,
-		"common_tropar": false,
-		"blessed": false,
-		"minea_id": 7480,
-		"taks": [],
-		"rule": "0-25,0-30",
-		"id_list": "",
-		"imgs": [],
-		"readings": [],
-		"id": 101020
-	},
-	{
-		"title": "Четверток 4-й седмицы по Пасхе",
+		"title": "Четверток 4-й седмицы по Пасхе, попразднство Преполовения",
 		"translation": "",
 		"level": 8,
 		"priority": 0,
@@ -3608,7 +3580,7 @@
 		"id": 101030
 	},
 	{
-		"title": "Пяток 4-й седмицы по Пасхе",
+		"title": "Пяток 4-й седмицы по Пасхе, попразднство Преполовения",
 		"translation": "",
 		"level": 8,
 		"priority": 0,
@@ -3696,7 +3668,7 @@
 		"id": 101050
 	},
 	{
-		"title": "Суббота 4-й седмицы по Пасхе",
+		"title": "Суббота 4-й седмицы по Пасхе, попразднство Преполовения",
 		"translation": "",
 		"level": 8,
 		"priority": 0,
@@ -3744,7 +3716,31 @@
 		"id": 101070
 	},
 	{
-		"title": "Понедельник 5-й седмицы по Пасхе",
+		"title": "Попразднство Преполовения",
+		"translation": "",
+		"level": 8,
+		"priority": 1,
+		"type": "festivity",
+		"subtype": "afterfeast",
+		"feast_type": "1",
+		"church_type": "",
+		"forename": "попразднства Преполовения",
+		"name": "",
+		"sanctity": "",
+		"gender": "",
+		"dual_worship": 0,
+		"common_tropar": false,
+		"blessed": false,
+		"minea_id": 7480,
+		"taks": [],
+		"rule": "0-28",
+		"id_list": "",
+		"imgs": [],
+		"readings": [],
+		"id": 101020
+	},
+	{
+		"title": "Понедельник 5-й седмицы по Пасхе, попразднство Преполовения",
 		"translation": "",
 		"level": 8,
 		"priority": 0,
@@ -3768,7 +3764,7 @@
 		"id": 101080
 	},
 	{
-		"title": "Вторник 5-й седмицы по Пасхе",
+		"title": "Вторник 5-й седмицы по Пасхе, попразднство Преполовения",
 		"translation": "",
 		"level": 8,
 		"priority": 0,
@@ -3792,12 +3788,12 @@
 		"id": 101090
 	},
 	{
-		"title": "Отдание праздника Преполовения Пятидесятницы",
+		"title": "Среда 5-й седмицы по Пасхе. Отдание праздника Преполовения Пятидесятницы",
 		"translation": "",
 		"level": 4,
 		"priority": 1,
-		"type": "festivity",
-		"subtype": "feastend",
+		"type": "triod",
+		"subtype": "",
 		"feast_type": "1",
 		"church_type": "10",
 		"forename": "отдания праздника Преполовения Пятидесятницы",
@@ -3816,30 +3812,6 @@
 		],
 		"readings": [],
 		"id": 101100
-	},
-	{
-		"title": "Среда 5-й седмицы по Пасхе",
-		"translation": "",
-		"level": 8,
-		"priority": 0,
-		"type": "triod",
-		"subtype": "",
-		"feast_type": "1",
-		"church_type": "",
-		"forename": "",
-		"name": "",
-		"sanctity": "",
-		"gender": "",
-		"dual_worship": 0,
-		"common_tropar": false,
-		"blessed": false,
-		"minea_id": 7699,
-		"taks": [],
-		"rule": "0-31",
-		"id_list": "",
-		"imgs": [],
-		"readings": [],
-		"id": 101110
 	},
 	{
 		"title": "Четверток 5-й седмицы по Пасхе",
@@ -3986,36 +3958,12 @@
 		"id": 101170
 	},
 	{
-		"title": "Предпразднство Вознесения Господня",
-		"translation": "",
-		"level": 8,
-		"priority": 1,
-		"type": "festivity",
-		"subtype": "prefeast",
-		"feast_type": "1",
-		"church_type": "",
-		"forename": "",
-		"name": "",
-		"sanctity": "",
-		"gender": "",
-		"dual_worship": 0,
-		"common_tropar": false,
-		"blessed": false,
-		"minea_id": "",
-		"taks": [],
-		"rule": "0-38",
-		"id_list": "h2",
-		"imgs": [],
-		"readings": [],
-		"id": 101190
-	},
-	{
-		"title": "Отдание праздника Пасхи",
+		"title": "Среда 6-й седмицы по Пасхе. Отдание праздника Пасхи",
 		"translation": "",
 		"level": 4,
 		"priority": 1,
-		"type": "festivity",
-		"subtype": "feastend",
+		"type": "triod",
+		"subtype": "",
 		"feast_type": "1",
 		"church_type": "10",
 		"forename": "на отдание праздника Пасхи",
@@ -4050,30 +3998,6 @@
 		],
 		"readings": [],
 		"id": 101180
-	},
-	{
-		"title": "Среда 6-й седмицы по Пасхе",
-		"translation": "",
-		"level": 8,
-		"priority": 0,
-		"type": "triod",
-		"subtype": "",
-		"feast_type": "1",
-		"church_type": "",
-		"forename": "",
-		"name": "",
-		"sanctity": "",
-		"gender": "",
-		"dual_worship": 0,
-		"common_tropar": false,
-		"blessed": false,
-		"minea_id": "7761",
-		"taks": [],
-		"rule": "0-38",
-		"id_list": "",
-		"imgs": [],
-		"readings": [],
-		"id": 101200
 	},
 	{
 		"title": "Вознесе́ние Го́спода Бо́га и Спа́са на́шего Иису́са Христа́",
@@ -5222,17 +5146,17 @@
 		"id": 101470
 	},
 	{
-		"title": "Неделя 1-я по Пятидесятнице. Всех святых",
+		"title": "Всех святых",
 		"translation": "",
-		"level": 2,
-		"priority": 0,
-		"type": "triod",
-		"subtype": "sunday",
+		"level": 3,
+		"priority": 1,
+		"type": "event",
+		"subtype": "triod",
 		"feast_type": "3",
 		"church_type": "30",
-		"forename": "Всех святых",
+		"forename": "всех святых",
 		"name": "",
-		"sanctity": "",
+		"sanctity": "прпп.",
 		"gender": "male",
 		"dual_worship": 0,
 		"common_tropar": false,
@@ -5371,7 +5295,7 @@
 		"id": 101500
 	},
 	{
-		"title": "прп. Варлаама Ху́тынскаго (1192) (переходящее празднование в 1-ю пятницу Петрова поста).",
+		"title": "прп. Варлаама Ху́тынскаго (1192) (переходящее празднование в 1-ю пятницу Петрова поста)",
 		"translation": "",
 		"level": 3,
 		"priority": 2,
@@ -5498,22 +5422,22 @@
 		"id": 101520
 	},
 	{
-		"title": "Всех преподобных и богоносных отцов, во Святой Горе Афонской просиявших (перенос с воскресенья)",
+		"title": "Всех преподобных и богоносных отцов, во Святой Горе Афонской просиявших (перенос со 2-ой Недели по Пятидесятнице)",
 		"translation": "",
 		"level": 3,
-		"priority": 2,
+		"priority": 1,
 		"type": "event",
 		"subtype": "",
 		"feast_type": "3",
 		"church_type": "30",
-		"forename": "всех преподобных и богоносных отцов, во Святой Горе Афонской просиявших",
+		"forename": "преподобных и богоносных отцов, во Святой Горе Афонской просиявших",
 		"name": "",
-		"sanctity": "",
-		"gender": "male",
+		"sanctity": "прпп.",
+		"gender": "",
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": true,
-		"minea_id": "",
+		"minea_id": "23276",
 		"taks": [
 			{
 				"id": 3577,
@@ -5565,10 +5489,10 @@
 	{
 		"title": "Всех святых, в земле Русской просиявших",
 		"translation": "",
-		"level": 2,
+		"level": 3,
 		"priority": 1,
 		"type": "event",
-		"subtype": "",
+		"subtype": "triod",
 		"feast_type": "3",
 		"church_type": "30",
 		"forename": "всех святых, в земле Русской просиявших",
@@ -5679,7 +5603,7 @@
 		"church_type": "30",
 		"forename": "всех святых, в земле Новгородской просиявших",
 		"name": "",
-		"sanctity": "",
+		"sanctity": "прпп.",
 		"gender": "male",
 		"dual_worship": 0,
 		"common_tropar": false,
@@ -5921,7 +5845,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "24386",
 		"taks": [
 			{
 				"id": 4171,
@@ -6578,7 +6502,7 @@
 		"priority": 1,
 		"type": "festivity",
 		"subtype": "prefeast",
-		"feast_type": "2",
+		"feast_type": "1",
 		"church_type": "",
 		"forename": "",
 		"name": "",
@@ -6602,7 +6526,7 @@
 		"priority": 1,
 		"type": "festivity",
 		"subtype": "afterfeast",
-		"feast_type": "2",
+		"feast_type": "1",
 		"church_type": "",
 		"forename": "попразднства Сретения Господня",
 		"name": "",
@@ -6626,7 +6550,7 @@
 		"priority": 1,
 		"type": "festivity",
 		"subtype": "afterfeast",
-		"feast_type": "2",
+		"feast_type": "1",
 		"church_type": "",
 		"forename": "попразднства Сретения Господня",
 		"name": "",
@@ -6650,7 +6574,7 @@
 		"priority": 1,
 		"type": "festivity",
 		"subtype": "afterfeast",
-		"feast_type": "2",
+		"feast_type": "1",
 		"church_type": "",
 		"forename": "попразднства Сретения Господня",
 		"name": "",
@@ -6674,7 +6598,7 @@
 		"priority": 1,
 		"type": "festivity",
 		"subtype": "afterfeast",
-		"feast_type": "2",
+		"feast_type": "1",
 		"church_type": "",
 		"forename": "попразднства Сретения Господня",
 		"name": "",
@@ -6698,7 +6622,7 @@
 		"priority": 1,
 		"type": "festivity",
 		"subtype": "afterfeast",
-		"feast_type": "2",
+		"feast_type": "1",
 		"church_type": "",
 		"forename": "попразднства Сретения Господня",
 		"name": "",
@@ -6722,7 +6646,7 @@
 		"priority": 1,
 		"type": "festivity",
 		"subtype": "afterfeast",
-		"feast_type": "2",
+		"feast_type": "1",
 		"church_type": "",
 		"forename": "попразднства Сретения Господня",
 		"name": "",
@@ -6746,7 +6670,7 @@
 		"priority": 1,
 		"type": "festivity",
 		"subtype": "feastend",
-		"feast_type": "2",
+		"feast_type": "1",
 		"church_type": "",
 		"forename": "отдания праздника Сретения Господня",
 		"name": "",
@@ -7382,7 +7306,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "23890",
 		"taks": [],
 		"rule": "08-30",
 		"id_list": "h48",
@@ -8162,8 +8086,8 @@
 		"church_type": "",
 		"forename": "святы́х оте́ц",
 		"name": "",
-		"sanctity": "",
-		"gender": "",
+		"sanctity": "свв.",
+		"gender": "male",
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
@@ -10183,7 +10107,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "24096",
 		"taks": [
 			{
 				"id": 3015,
@@ -12135,7 +12059,7 @@
 	{
 		"title": "прп. Михаила Клопскаго, Новгородскаго (ок. 1453-1456)",
 		"translation": "",
-		"level": 7,
+		"level": 4,
 		"priority": 1,
 		"type": "event",
 		"subtype": "",
@@ -14352,14 +14276,14 @@
 	{
 		"title": "свт. Марка Евгеника, архиепископа Ефесскаго (1444)",
 		"translation": "",
-		"level": 3,
+		"level": 6,
 		"priority": 1,
 		"type": "event",
 		"subtype": "",
 		"feast_type": "3",
 		"church_type": "30",
 		"forename": "свт. Марка Евгеника, архиепископа Ефесскаго",
-		"name": "Марк Евгеник",
+		"name": "Марк",
 		"sanctity": "свт.",
 		"gender": "male",
 		"dual_worship": 0,
@@ -15485,7 +15409,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "20503",
+		"minea_id": "10840",
 		"taks": [
 			{
 				"id": 1958,
@@ -18163,7 +18087,7 @@
 		"id": 104300
 	},
 	{
-		"title": "мчч. Сильва́на, епископа, Луки́, диакона, и Мо́кия, чтеца (312)",
+		"title": "мчч. Сильва́на, епископа, Луки́, диакона, и Моки́я, чтеца (312)",
 		"translation": "",
 		"level": 7,
 		"priority": 2,
@@ -18171,7 +18095,7 @@
 		"subtype": "",
 		"feast_type": "3",
 		"church_type": "",
-		"forename": "мчч. Сильва́на, епископа, Луки́, диакона, и Мо́кия, чтеца",
+		"forename": "мчч. Сильва́на, епископа, Луки́, диакона, и Моки́я, чтеца",
 		"name": "Сильван,Лука,Мокий",
 		"sanctity": "мчч.",
 		"gender": "male",
@@ -18642,7 +18566,7 @@
 		"name": "Кир,Иоанн,Афанасия,Феодотия,Феоктиста,Евдоксия",
 		"sanctity": "мчч.",
 		"gender": "male",
-		"dual_worship": 0,
+		"dual_worship": 1,
 		"common_tropar": false,
 		"blessed": true,
 		"minea_id": "10883",
@@ -18878,7 +18802,7 @@
 		"name": "Трифон",
 		"sanctity": "мч.",
 		"gender": "male",
-		"dual_worship": 0,
+		"dual_worship": 1,
 		"common_tropar": false,
 		"blessed": true,
 		"minea_id": "10356",
@@ -19057,7 +18981,7 @@
 		"priority": 1,
 		"type": "event",
 		"subtype": "",
-		"feast_type": "2",
+		"feast_type": "1",
 		"church_type": "10",
 		"forename": "",
 		"name": "",
@@ -19949,7 +19873,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": true,
-		"minea_id": "",
+		"minea_id": "24033",
 		"taks": [
 			{
 				"id": 1130,
@@ -22015,7 +21939,7 @@
 	{
 		"title": "прп. Кассиа́на Босого, Волоколамского (1532)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 1,
 		"type": "event",
 		"subtype": "",
@@ -22525,7 +22449,7 @@
 	{
 		"title": "свт. Серафи́ма (Соболева), архиепископа Богучарского (1950)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 1,
 		"type": "event",
 		"subtype": "",
@@ -24538,7 +24462,7 @@
 	{
 		"title": "прмчч. Валаамских: Ти́та, Ти́хона, Гела́сия, Се́ргия, Варлаа́ма, Са́ввы, Ко́нона, Сильве́стра, Киприа́на, Пи́мена, Иоа́нна, Само́на, Ио́ны, Дави́да, Корни́лия, Ни́фонта, Афана́сия, Серапио́на, Варлаа́ма, Афана́сия, Луки́, Анто́ния, Лео́нтия, Фомы́, Диони́сия, Фили́ппа, Игна́тия, Васи́лия, Пахо́мия, Васи́лия, Фео́фила, Иоа́нна, Фео́дора, Иоа́нна (1578)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 1,
 		"type": "event",
 		"subtype": "",
@@ -27283,7 +27207,7 @@
 		"feast_type": "3",
 		"church_type": "",
 		"forename": "мчч. 440 Италийских",
-		"name": "440 Италийских мучеников",
+		"name": "",
 		"sanctity": "",
 		"gender": "male",
 		"dual_worship": 0,
@@ -31138,7 +31062,7 @@
 	{
 		"title": "мч. Па́пы Ларандскаго (305-311)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 1,
 		"type": "event",
 		"subtype": "",
@@ -31800,7 +31724,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "16666",
 		"taks": [
 			{
 				"id": 2032,
@@ -33409,7 +33333,7 @@
 		"name": "",
 		"sanctity": "",
 		"gender": "female",
-		"dual_worship": 0,
+		"dual_worship": 8,
 		"common_tropar": false,
 		"blessed": true,
 		"minea_id": "7123",
@@ -33747,7 +33671,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "11035",
 		"taks": [
 			{
 				"id": 4367,
@@ -34516,7 +34440,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "11039",
 		"taks": [
 			{
 				"id": 746,
@@ -34645,7 +34569,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "11041",
 		"taks": [
 			{
 				"id": 3456,
@@ -34739,7 +34663,7 @@
 		"name": "Ипатий",
 		"sanctity": "сщмч.",
 		"gender": "male",
-		"dual_worship": 1,
+		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
 		"minea_id": "11043",
@@ -34816,7 +34740,7 @@
 		"name": "Иона",
 		"sanctity": "свт.",
 		"gender": "male",
-		"dual_worship": 1,
+		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
 		"minea_id": "9257",
@@ -35417,7 +35341,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "11055",
 		"taks": [
 			{
 				"id": 820,
@@ -36171,7 +36095,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "11061",
 		"taks": [
 			{
 				"id": 3226,
@@ -36241,7 +36165,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "17481",
 		"taks": [
 			{
 				"id": 325,
@@ -36538,7 +36462,7 @@
 	{
 		"title": "равноап. Мефо́дия, архиепископа Моравского (885)",
 		"translation": "",
-		"level": 3,
+		"level": 6,
 		"priority": 2,
 		"type": "event",
 		"subtype": "",
@@ -37326,7 +37250,7 @@
 	{
 		"title": "прмч. Вади́ма, архимандрита (376)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 2,
 		"type": "event",
 		"subtype": "",
@@ -37339,7 +37263,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "18171",
+		"minea_id": "",
 		"taks": [],
 		"rule": "04-09",
 		"id_list": "s2042",
@@ -37462,7 +37386,7 @@
 		"feast_type": "3",
 		"church_type": "",
 		"forename": "прмчч. многих священной обители Пантократора, в Дау Пендели пострадавших",
-		"name": "179 прмчч. Дау-Пенделийских",
+		"name": "",
 		"sanctity": "",
 		"gender": "male",
 		"dual_worship": 0,
@@ -37648,8 +37572,8 @@
 		"feast_type": "3",
 		"church_type": "30",
 		"forename": "прпп. Иа́кова Железноборовскаго и Иа́кова Брылеевскаго, сподвижника его",
-		"name": "Иаков,Иаков",
-		"sanctity": "прпп.",
+		"name": "Иаков",
+		"sanctity": "прп.",
 		"gender": "male",
 		"dual_worship": 0,
 		"common_tropar": false,
@@ -37710,7 +37634,7 @@
 	{
 		"title": "свт. Варсоно́фия, епископа Тверского (1576)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 2,
 		"type": "event",
 		"subtype": "",
@@ -39587,7 +39511,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "11117",
 		"taks": [
 			{
 				"id": 1973,
@@ -40345,7 +40269,7 @@
 	{
 		"title": "прав. Алекси́я Бортсурманского, пресвитера (1848)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 1,
 		"type": "event",
 		"subtype": "",
@@ -40927,6 +40851,7 @@
 		"title": "св. вмч. Гео́ргия Победоносца (303)",
 		"translation": "",
 		"level": 2,
+		"top_level": 3,
 		"priority": 1,
 		"type": "event",
 		"subtype": "",
@@ -42187,7 +42112,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "24171",
 		"taks": [
 			{
 				"id": 3821,
@@ -42494,7 +42419,7 @@
 		"id": 110530
 	},
 	{
-		"title": "апп. от 70-ти Иасо́на и Сосипа́тра, мц. Керки́ры девы и иных, с ними пострадавших (I)",
+		"title": "апп. от 70-ти Иа́сона и Сосипа́тра, мц. Керки́ры девы и иных, с ними пострадавших (I)",
 		"translation": "",
 		"level": 6,
 		"priority": 1,
@@ -42502,7 +42427,7 @@
 		"subtype": "",
 		"feast_type": "3",
 		"church_type": "30",
-		"forename": "апп. от 70-ти Иасо́на и Сосипа́тра, мц. Керки́ры девы и иных, с ними пострадавших",
+		"forename": "апп. от 70-ти Иа́сона и Сосипа́тра, мц. Керки́ры девы и иных, с ними пострадавших",
 		"name": "Иасон,Сосипатр,Керкира",
 		"sanctity": "апп. от 70-ти",
 		"gender": "male",
@@ -42789,7 +42714,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "24162",
 		"taks": [
 			{
 				"id": 4736,
@@ -43051,7 +42976,7 @@
 	{
 		"title": "Обре́тение мощей свт. Никиты, затворника Печерскаго, епископа Новгородскаго (1558)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 1,
 		"type": "event",
 		"subtype": "",
@@ -44403,7 +44328,7 @@
 	{
 		"title": "прп. Петра, чудотворца, епископа Аргосского (X)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 1,
 		"type": "event",
 		"subtype": "",
@@ -44429,7 +44354,7 @@
 	{
 		"title": "прпп. Иулиани́и, игумении (1393) и Евпра́ксии, монахини (1394), Московских",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 1,
 		"type": "event",
 		"subtype": "",
@@ -44577,7 +44502,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "11159",
 		"taks": [
 			{
 				"id": 1926,
@@ -45018,7 +44943,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "11086",
 		"taks": [
 			{
 				"id": 3253,
@@ -45266,7 +45191,8 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "7523",
+		"minea_id": "22982",
+		"top_minea_id": "7523",
 		"taks": [
 			{
 				"id": 905,
@@ -45538,14 +45464,14 @@
 		"type": "event",
 		"subtype": "",
 		"feast_type": "1",
-		"church_type": "10",
+		"church_type": "",
 		"forename": "",
 		"name": "",
 		"sanctity": "",
 		"gender": "male",
 		"dual_worship": 0,
 		"common_tropar": false,
-		"blessed": true,
+		"blessed": false,
 		"minea_id": "11177",
 		"taks": [
 			{
@@ -45969,7 +45895,7 @@
 		"name": "Иоанн",
 		"sanctity": "ап. и ев.",
 		"gender": "male",
-		"dual_worship": 0,
+		"dual_worship": 2,
 		"common_tropar": false,
 		"blessed": true,
 		"minea_id": "7713",
@@ -46378,7 +46304,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "24185",
 		"taks": [
 			{
 				"id": 4729,
@@ -46624,6 +46550,51 @@
 		"id": 111380
 	},
 	{
+		"title": "прп. Си́мона Радонежскаго, Смоленскаго, архимандрита (XIV)",
+		"translation": "",
+		"level": 6,
+		"priority": 2,
+		"type": "event",
+		"subtype": "",
+		"feast_type": "3",
+		"church_type": "30",
+		"forename": "прп. Си́мона Радонежскаго",
+		"name": "Симон",
+		"sanctity": "прп.",
+		"gender": "male",
+		"dual_worship": 0,
+		"common_tropar": false,
+		"blessed": false,
+		"minea_id": "11192",
+		"taks": [
+			{
+				"id": 0,
+				"type": "Тропарь",
+				"text": "Ра́дуйся, пусты́не Ра́донежская,/ израсти́вшая крин духо́вный,/ в вертогра́де преподо́бнаго Се́ргия:/ Си́мона, архимандри́та Смоле́нскаго,/ позна́вшаго све́тлость послуша́ния/ и ди́внаго птиц виде́ния сподо́бившагося,/ сего́ воспомина́юще, Бо́га прославля́ем.",
+				"title": "Тропарь преподобному Си́мону Радонежскому",
+				"voice": "5",
+				"saint_id": 3802,
+				"group_tropar": 0
+			},
+			{
+				"id": 0,
+				"type": "Кондак",
+				"text": "Возлюби́в, преподо́бне, Боже́ственныя за́поведи,/ чистото́ю душе́вною вооружи́вся,/ непреста́нною моли́твою и трудо́м в пусты́ни Се́ргиевой подвиза́лся еси́,/ Христа́, Сладча́йшаго Иису́са, дости́гл еси́,/ Его́же моли́ непреста́нно о всех нас.",
+				"title": "Кондак преподобному Си́мону Радонежскому",
+				"voice": "2",
+				"saint_id": 3802,
+				"group_tropar": 0
+			}
+		],
+		"rule": "05-10",
+		"id_list": "s3802",
+		"imgs": [
+			"icons-of-saints/3802/6a01eecd59b80415861065.jpg"
+		],
+		"readings": [],
+		"id": 111385
+	},
+	{
 		"title": "блж. Си́мона, Христа ради юродивого, Юрьевецкого (1584)",
 		"translation": "",
 		"level": 6,
@@ -46823,7 +46794,7 @@
 		"id": 111440
 	},
 	{
-		"title": "сщмч. Мо́кия (ок. 295)",
+		"title": "сщмч. Моки́я (ок. 295)",
 		"translation": "",
 		"level": 6,
 		"priority": 1,
@@ -46831,7 +46802,7 @@
 		"subtype": "",
 		"feast_type": "3",
 		"church_type": "30",
-		"forename": "сщмч. Мо́кия",
+		"forename": "сщмч. Моки́я",
 		"name": "Мокий",
 		"sanctity": "сщмч.",
 		"gender": "male",
@@ -46867,7 +46838,7 @@
 		"name": "Мефодий",
 		"sanctity": "равноапп.",
 		"gender": "male",
-		"dual_worship": 0,
+		"dual_worship": 2,
 		"common_tropar": false,
 		"blessed": true,
 		"minea_id": "7746",
@@ -47609,7 +47580,7 @@
 		"id": 111610
 	},
 	{
-		"title": "мц. Глике́рии девы и с нею мч. Лаоди́кия Гераклейскаго, стража темничного (ок. 177)",
+		"title": "мц. Глике́рии девы и с нею мч. Лаодики́я Гераклейскаго, стража темничного (ок. 177)",
 		"translation": "",
 		"level": 6,
 		"priority": 1,
@@ -47617,7 +47588,7 @@
 		"subtype": "",
 		"feast_type": "3",
 		"church_type": "30",
-		"forename": "мц. Глике́рии девы и с нею мч. Лаоди́кия Гераклейскаго, стража темничного",
+		"forename": "мц. Глике́рии девы и с нею мч. Лаодики́я Гераклейскаго, стража темничного",
 		"name": "Гликерия,Лаодикий",
 		"sanctity": "мчч.",
 		"gender": "female",
@@ -47727,7 +47698,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "24366",
 		"taks": [
 			{
 				"id": 436,
@@ -48093,7 +48064,7 @@
 	{
 		"title": "свт. Никиты, затворника Печерскаго, епископа Новгородскаго (1108)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 2,
 		"type": "event",
 		"subtype": "",
@@ -48594,7 +48565,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "11033",
 		"taks": [
 			{
 				"id": 3516,
@@ -49110,7 +49081,7 @@
 		"id": 111970
 	},
 	{
-		"title": "ап. от 70-ти Андрони́ка, епископа и св. Иу́нии (I)",
+		"title": "ап. от 70-ти Андрони́ка, епископа и св. Иуни́и (I)",
 		"translation": "",
 		"level": 6,
 		"priority": 1,
@@ -49118,7 +49089,7 @@
 		"subtype": "",
 		"feast_type": "3",
 		"church_type": "33",
-		"forename": "ап. от 70-ти Андрони́ка и св. Иу́нии",
+		"forename": "ап. от 70-ти Андрони́ка и св. Иуни́и",
 		"name": "Андроник,Иуния",
 		"sanctity": "ап.",
 		"gender": "male",
@@ -49611,7 +49582,7 @@
 		"id": 112110
 	},
 	{
-		"title": "сщмчч. Патри́кия, епископа Прусскаго, и с ним трех пресвитеров: Ака́кия, Мена́ндра и Полие́на (ок. 100)",
+		"title": "сщмчч. Патрики́я, епископа Прусскаго, и с ним трех пресвитеров: Ака́кия, Мена́ндра и Полие́на (ок. 100)",
 		"translation": "",
 		"level": 6,
 		"priority": 1,
@@ -49619,7 +49590,7 @@
 		"subtype": "",
 		"feast_type": "3",
 		"church_type": "30",
-		"forename": "сщмчч. Патри́кия, епископа Прусскаго, и с ним трех пресвитеров: Ака́кия, Мена́ндра и Полие́на",
+		"forename": "сщмчч. Патрики́я, епископа Прусскаго, и с ним трех пресвитеров: Ака́кия, Мена́ндра и Полие́на",
 		"name": "Патрикий,Акакий,Менандр,Полиен",
 		"sanctity": "сщмчч.",
 		"gender": "male",
@@ -49821,7 +49792,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "24227",
 		"taks": [
 			{
 				"id": 3527,
@@ -50129,7 +50100,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "16887",
 		"taks": [
 			{
 				"id": 1185,
@@ -50447,7 +50418,8 @@
 	{
 		"title": "Владимирской иконы Божией Матери (празднество установлено в память спасения Москвы от нашествия крымского хана Махме́т-Гире́я в 1521 г.)",
 		"translation": "",
-		"level": 3,
+		"level": 2,
+		"top_level": 3,
 		"priority": 1,
 		"type": "event",
 		"subtype": "",
@@ -50668,7 +50640,7 @@
 	{
 		"title": "Обре́тение мощей блж. Андре́я Симбирского (1998)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 1,
 		"type": "event",
 		"subtype": "",
@@ -50709,7 +50681,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "13438",
 		"taks": [
 			{
 				"id": 2524,
@@ -51095,7 +51067,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "23201",
 		"taks": [
 			{
 				"id": 35,
@@ -51342,7 +51314,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "16902",
 		"taks": [
 			{
 				"id": 4626,
@@ -51465,7 +51437,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "24239",
 		"taks": [
 			{
 				"id": 3543,
@@ -51600,7 +51572,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "24267",
 		"taks": [
 			{
 				"id": 2687,
@@ -52511,7 +52483,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "16922",
 		"taks": [],
 		"rule": "05-27",
 		"id_list": "s2069",
@@ -52606,7 +52578,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "24286",
 		"taks": [
 			{
 				"id": 1062,
@@ -52784,7 +52756,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "24292",
 		"taks": [
 			{
 				"id": 2945,
@@ -53059,7 +53031,7 @@
 	{
 		"title": "прп. Елены Дивеевской (Мантуровой) (1832)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 1,
 		"type": "event",
 		"subtype": "",
@@ -53479,7 +53451,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": true,
-		"minea_id": "",
+		"minea_id": "24326",
 		"taks": [
 			{
 				"id": 3552,
@@ -53544,7 +53516,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "24322",
 		"taks": [
 			{
 				"id": 3177,
@@ -53963,7 +53935,7 @@
 	{
 		"title": "ап. от 70-ти Е́рма (I)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 1,
 		"type": "event",
 		"subtype": "",
@@ -54296,7 +54268,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "24331",
 		"taks": [
 			{
 				"id": 1508,
@@ -55743,7 +55715,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "24339",
 		"taks": [
 			{
 				"id": 1656,
@@ -56066,7 +56038,7 @@
 	{
 		"title": "свт. Ио́ны, епископа Великопермского (1470)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 2,
 		"type": "event",
 		"subtype": "",
@@ -56373,7 +56345,7 @@
 	{
 		"title": "прав. Па́вла Таганрогскаго (прославление 1999)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 1,
 		"type": "event",
 		"subtype": "",
@@ -56647,7 +56619,7 @@
 		"gender": "male",
 		"dual_worship": 0,
 		"common_tropar": false,
-		"blessed": false,
+		"blessed": true,
 		"minea_id": "17344",
 		"taks": [
 			{
@@ -56779,7 +56751,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "24349",
 		"taks": [
 			{
 				"id": 1392,
@@ -56973,6 +56945,52 @@
 		"id": 113720
 	},
 	{
+		"title": "Принесе́ние свята́го о́браза Святе́й Тро́ицы от преподо́бнаго Андре́я иконопи́сца сотворе́ннаго в Ла́вру преподо́бнаго Се́ргия",
+		"translation": "",
+		"level": 3,
+		"priority": 1,
+		"type": "event",
+		"subtype": "",
+		"feast_type": "1",
+		"church_type": "10",
+		"forename": "принесе́ние ико́ны Св. Тро́ицы в Ла́вру",
+		"name": "",
+		"sanctity": "",
+		"gender": "",
+		"dual_worship": 0,
+		"common_tropar": false,
+		"blessed": true,
+		"minea_id": "23285",
+		"taks": [
+			{
+				"id": 0,
+				"type": "Тропарь",
+				"text": "Благослове́н еси́, Триединый Го́споди,/ Церковь Русскую утешивый,/ возвратив нам Твой честный образ,/ и те́м в вере и любви наставивый.// Человеколю́бче, сла́ва Тебе́.",
+				"title": "Тропа́рь принесе́ния ико́ны Св. Тро́ицы в Ла́вру",
+				"voice": "8"
+			},
+			{
+				"id": 0,
+				"type": "Кондак",
+				"text": "К Боговиде́нию о́чи угото́вим/ и досто́йно потщи́мся ви́дети/ о́браз Святыя Троицы всечестны́й,/ во обители Сергия чудотворца/ паки водворивыйся в просвеще́ние на́ше,/ да любовь и единение в превечнем совете созерцающе,// едини в любви по слову Господню пребудем.",
+				"title": "Кондак принесе́ния ико́ны Св. Тро́ицы в Ла́вру",
+				"voice": "6"
+			}
+		],
+		"rule": "06-09",
+		"id_list": "h191",
+		"imgs": [
+			"icons-of-holidays/191/p181nc07vdumn4t3rmbvl21i263.jpg"
+		],
+		"readings": {
+			"title": "образа Троицы",
+			"morning": "Ин.14:18-29",
+			"apostle": "1Ин.4:11-16",
+			"gospel": "Ин.14:10-21"
+		},
+		"id": 113725
+	},
+	{
 		"title": "свт. Кирилла, архиепископа Александрийскаго (444)",
 		"translation": "",
 		"level": 5,
@@ -57107,7 +57125,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "24351",
 		"taks": [
 			{
 				"id": 2289,
@@ -57200,7 +57218,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "24360",
 		"taks": [
 			{
 				"id": 3573,
@@ -57996,7 +58014,7 @@
 	{
 		"title": "Перенесение мощей прп. Ефре́ма Новоторжскаго, архимандрита (1572)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 2,
 		"type": "event",
 		"subtype": "",
@@ -58071,7 +58089,8 @@
 	{
 		"title": "иконы Богородицы «Достойно есть» (Милующая) (X)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
+		"top_level": 3,
 		"priority": 4,
 		"type": "event",
 		"subtype": "",
@@ -58408,7 +58427,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "24376",
 		"taks": [
 			{
 				"id": 1272,
@@ -58709,7 +58728,7 @@
 	{
 		"title": "прп. Александры Дивеевской (Мельгуновой) (1789)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 1,
 		"type": "event",
 		"subtype": "",
@@ -58722,7 +58741,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "24380",
 		"taks": [
 			{
 				"id": 4179,
@@ -59056,7 +59075,7 @@
 	{
 		"title": "Обре́тение мощей сщмч. Влади́мира (Богоявленского), митрополита Киевскаго (1992)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 1,
 		"type": "event",
 		"subtype": "",
@@ -59131,7 +59150,7 @@
 	{
 		"title": "блгв. кн. Мстисла́ва, во Святом Крещении Гео́ргия, Храбраго, Новгородскаго (1180)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 2,
 		"type": "event",
 		"subtype": "",
@@ -59631,7 +59650,7 @@
 	{
 		"title": "прмчч. Григо́рия, игумена, и Кассиа́на, Авнежских (1392)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 2,
 		"type": "event",
 		"subtype": "",
@@ -59769,7 +59788,7 @@
 	{
 		"title": "прп. Иерони́ма Блаженного, Стридонского (420)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 2,
 		"type": "event",
 		"subtype": "",
@@ -59828,7 +59847,7 @@
 	{
 		"title": "Перенесение мощей прп. Фео́дора Сикеота, епископа Анастасиупольского (ок. IX)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 2,
 		"type": "event",
 		"subtype": "",
@@ -59876,7 +59895,7 @@
 	{
 		"title": "блгв. кн. Сербского Ла́заря (1389)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 2,
 		"type": "event",
 		"subtype": "",
@@ -59905,7 +59924,7 @@
 	{
 		"title": "свт. Ефре́ма II, патриарха Сербского (1395-1400)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 2,
 		"type": "event",
 		"subtype": "",
@@ -60197,7 +60216,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "24398",
 		"taks": [
 			{
 				"id": 924,
@@ -60824,7 +60843,7 @@
 	{
 		"title": "иконы Богородицы Боголюбская",
 		"translation": "",
-		"level": 6,
+		"level": 3,
 		"priority": 4,
 		"type": "event",
 		"subtype": "",
@@ -62623,7 +62642,7 @@
 	{
 		"title": "Второе перенесение мощей свт. Ге́рмана, архиепископа Казанского и Свияжского (1714)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 2,
 		"type": "event",
 		"subtype": "",
@@ -63914,7 +63933,7 @@
 	{
 		"title": "прав. Иоа́нны Мироносицы (I)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 1,
 		"type": "event",
 		"subtype": "",
@@ -64529,7 +64548,7 @@
 	{
 		"title": "иконы Богородицы «Троеручица» (VIII)",
 		"translation": "",
-		"level": 6,
+		"level": 3,
 		"priority": 4,
 		"type": "event",
 		"subtype": "",
@@ -66467,7 +66486,7 @@
 		"id": 115750
 	},
 	{
-		"title": "прпп. Ти́хона, Васи́лия и Ни́кона Соколовских (XVI) (празднование в 1-е воскресенье августа по ст.ст.)",
+		"title": "прпп. Ти́хона, Васи́лия и Ни́кона Соколовских (XVI) (переходящее празднование в 1-е воскресенье после 29 июня ст.ст.)",
 		"translation": "",
 		"level": 7,
 		"priority": 2,
@@ -66493,7 +66512,7 @@
 		"id": 115760
 	},
 	{
-		"title": "свт. Арсе́ния, епископа Тверского (празднование в 1-е воскресенье августа по ст.ст.)",
+		"title": "свт. Арсе́ния, епископа Тверского (переходящее празднование в 1-е воскресенье после 29 июня ст.ст.)",
 		"translation": "",
 		"level": 7,
 		"priority": 2,
@@ -66577,7 +66596,7 @@
 		"id": 115770
 	},
 	{
-		"title": "Собор Тверских святых (празднование в 1-е воскресенье августа по ст.ст.)",
+		"title": "Собор Тверских святых (переходящее празднование в 1-е воскресенье после 29 июня ст.ст.)",
 		"translation": "",
 		"level": 6,
 		"priority": 2,
@@ -67776,7 +67795,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "13598",
 		"taks": [
 			{
 				"id": 920,
@@ -70297,7 +70316,7 @@
 		"church_type": "30",
 		"forename": "равноап. кнг. Ольги",
 		"name": "Ольга",
-		"sanctity": "равноап.",
+		"sanctity": "равноап. кнг.",
 		"gender": "female",
 		"dual_worship": 1,
 		"common_tropar": false,
@@ -70714,7 +70733,7 @@
 	{
 		"title": "прп. Арсе́ния Новгородского (1570)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 2,
 		"type": "event",
 		"subtype": "",
@@ -72485,7 +72504,7 @@
 	{
 		"title": "мч. Иаки́нфа Амастридскаго (IV)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 1,
 		"type": "event",
 		"subtype": "",
@@ -72826,7 +72845,7 @@
 	{
 		"title": "Собор Курских святых",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 1,
 		"type": "event",
 		"subtype": "",
@@ -74694,7 +74713,7 @@
 	{
 		"title": "свв. жен Олимпиа́ды, диаконисы (409) и прп. Евпра́ксии девы, Тавеннской (413)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 1,
 		"type": "event",
 		"subtype": "",
@@ -81676,7 +81695,7 @@
 	{
 		"title": "прор. Михе́я (из 12-ти пророков) (VIII в. до Р. Х.)",
 		"translation": "",
-		"level": 6,
+		"level": 5,
 		"priority": 1,
 		"type": "event",
 		"subtype": "",
@@ -82775,7 +82794,7 @@
 	{
 		"title": "мч. Диоми́да врача (298)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 1,
 		"type": "event",
 		"subtype": "",
@@ -82821,7 +82840,7 @@
 	{
 		"title": "мчч. 33-х Палестинских",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 1,
 		"type": "event",
 		"subtype": "",
@@ -84497,10 +84516,11 @@
 	{
 		"title": "Собор Московских святых",
 		"translation": "",
-		"level": 6,
+		"level": 7,
+		"top_level": 2,
 		"priority": 1,
 		"type": "event",
-		"subtype": "",
+		"subtype": "sunday",
 		"feast_type": "3",
 		"church_type": "30",
 		"forename": "всех святых, в земле Московской просиявших",
@@ -84540,7 +84560,7 @@
 				"group_tropar": 0
 			}
 		],
-		"rule": "7:08-22,08-28",
+		"rule": "7:08-22,08-23",
 		"id_list": "s6489",
 		"imgs": [
 			"icons-of-saints/6489/631364cfd1aff029616882.jpg",
@@ -84548,6 +84568,62 @@
 		],
 		"readings": [],
 		"id": 119990
+	},
+	{
+		"title": "Собор Московских святых",
+		"translation": "",
+		"level": 7,
+		"top_level": 2,
+		"priority": 1,
+		"type": "event",
+		"subtype": "sunday",
+		"feast_type": "3",
+		"church_type": "30",
+		"forename": "всех святых, в земле Московской просиявших",
+		"name": "",
+		"sanctity": "",
+		"gender": "male",
+		"dual_worship": 0,
+		"common_tropar": false,
+		"blessed": false,
+		"minea_id": "23722",
+		"taks": [
+			{
+				"id": 2233,
+				"type": "Тропарь",
+				"text": "Днесь проро́чество святи́теля Петра́/ пред оча́ми на́шими сбыва́ется,/ се́рдце бо Росси́и град Москва́/ свы́ше сла́ву ве́лию прие́млет,/ украша́ем, я́ко би́сером честны́м,/ мно́гим со́нмом Бо́жиих уго́дников;/ к ни́мже мы любо́вию возопии́м:/ о, пречу́днии святи́телие,/ испове́дницы и му́ченицы но́вии,/ благове́рнии кня́зие, преподо́бнии отцы́,/ и прему́дрии юро́дивии,/ и вси святи́и, зна́емии и незна́емии,/ я́ко благоче́стия сто́лпи,/ моли́те Христа́ Бо́га// стране́ на́шей в ми́ре спасти́ся.",
+				"title": "Тропарь Собору Московских святых",
+				"voice": "4",
+				"saint_id": 6489,
+				"group_tropar": 0
+			},
+			{
+				"id": 2234,
+				"type": "Кондак",
+				"text": "Возвели́чися ны́не, гра́де Москво́,/ ве́лиих даро́в ду́ховных сподобля́ющися,/ я́ко сокро́вищница пречестна́я/ святы́ням и моще́м уго́дник Бо́жиих/ и оте́чество возлю́бленное мно́гим святы́м,/ к их же по́мощи усе́рдно прибега́ем:/ о святы́х Моско́вских ди́вный со́нме,/ ва́шими уче́ньми и дея́ньми/ вку́пе и страда́ньми за Христа́,/ ду́ши на́ша просвети́те// и спасе́ния нам при́сно бу́дите хода́таи.",
+				"title": "Кондак Собору Московских святых",
+				"voice": "3",
+				"saint_id": 6489,
+				"group_tropar": 0
+			},
+			{
+				"id": 3873,
+				"type": "Молитва",
+				"text": "О, преподо́бнии и богоно́снии отцы́ на́ши Моско́вские, па́стырие и учи́телие, по́стницы и испове́дницы, земни́и а́нгелы, Небе́снии челове́цы: вели́кие святи́телие Пе́тре, Алекси́е, Ио́но, Фили́ппе, Ермоге́не, Инноке́нтие, И́ове, Ти́хоне, Мака́рие, Филаре́те и Стефа́не Пе́рмский; преподо́бнии Се́ргие, Ни́коне, Михе́е и про́чие Ра́донежские чудотво́рцы; преподо́бнии схимона́ше Кири́лле и схимона́хине Мари́е; преподо́бный Андрони́к, преподо́бнии Афана́сие Высо́цкий, Са́вво Стороже́вский и Са́вво Стромы́нский; царе́виче Дими́трие, преподо́бная ма́ти Евдоки́е (Евфроси́ния), преподо́бне о́тче Ферапо́нте Можа́йский и преподо́бне о́тче Андре́е (Рублев); святи́и благове́рные чудотво́рцы кня́же Дании́ле Моско́вский и Дими́трие Донско́й; блаже́ннии юро́дивые Христа́ ра́ди Васи́лие, Иоа́нне и Макси́ме Моско́вские чудотво́рцы; преподобному́ченице и Вели́кая Княги́не Елисаве́то и иноки́не Варва́ро и все новому́ченицы и испове́дницы Моско́вские, к вам прибега́ем, вам мо́лимся и ми́ли ся де́ем, не забу́дите нас, прибега́ющих к вам, бу́дите моли́твенницы о прихо́де сем (храме сем; доме сем); мы же, яко немощны́ су́ще, ничто́же мо́жем твори́ти без ва́шего заступле́ния, про́сим предста́тельства ва́шего о нас, недосто́йних, пред Го́сподом Бо́гом, в беда́х утеше́ния, в несча́стии покрови́тельства, в оби́дах заступле́ния и во всех приключа́ющихся злых ра́дости и упова́ния, те́мже не я́ко неключи́ми раби́, но я́ко ва́ши сы́нове да пребу́дем и моли́твами ва́шими живо́т ве́чный в Ца́рствии невече́рнем насле́дим. Ами́нь.",
+				"title": "Молитва Собору Московских святых",
+				"voice": "",
+				"saint_id": 6489,
+				"group_tropar": 0
+			}
+		],
+		"rule": "7:08-24,08-28",
+		"id_list": "s6489",
+		"imgs": [
+			"icons-of-saints/6489/631364cfd1aff029616882.jpg",
+			"icons-of-saints/6489/p1ar31it6t1bk41apt6c1ce6v3b3.png"
+		],
+		"readings": [],
+		"id": 119991
 	},
 	{
 		"title": "прп. Авраа́мия трудолюбивого, Печерского, в Ближних пещерах (XII-XIII)",
@@ -84819,7 +84895,7 @@
 	{
 		"title": "сщмч. Гора́зда (Па́влика), епископа Чешского и Моравско-Силезского (1942)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 1,
 		"type": "event",
 		"subtype": "",
@@ -87597,7 +87673,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "23888",
 		"taks": [
 			{
 				"id": 1364,
@@ -90083,7 +90159,7 @@
 		"readings": {
 			"title": "свт.",
 			"morning": "",
-			"apostle": "Евр.7:26-8:6",
+			"apostle": "Евр.7:26-8:2",
 			"gospel": "Ин.10:9-16"
 		},
 		"id": 121380
@@ -91606,7 +91682,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "24178",
 		"taks": [
 			{
 				"id": 436,
@@ -92561,7 +92637,7 @@
 		"readings": {
 			"title": "Богоотцов",
 			"morning": "",
-			"apostle": "Гал.4:8-14",
+			"apostle": "Гал.4:22-31",
 			"gospel": "Лк.8:16-21"
 		},
 		"id": 121980
@@ -92569,7 +92645,7 @@
 	{
 		"title": "мч. Севериа́на Севастийского (320)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 1,
 		"type": "event",
 		"subtype": "",
@@ -92678,8 +92754,8 @@
 		"gender": "male",
 		"dual_worship": 0,
 		"common_tropar": false,
-		"blessed": false,
-		"minea_id": "",
+		"blessed": true,
+		"minea_id": "24033",
 		"taks": [
 			{
 				"id": 1130,
@@ -98007,7 +98083,7 @@
 	{
 		"title": "прор. Ио́ны (VIII в. до Р. Х.)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 1,
 		"type": "event",
 		"subtype": "",
@@ -98103,7 +98179,7 @@
 	{
 		"title": "прп. Ио́ны, пресвитера (IX), отца святых Феофана, творца канонов, и Феодора Начерта́нных",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 1,
 		"type": "event",
 		"subtype": "",
@@ -98127,7 +98203,7 @@
 	{
 		"title": "блж. Параске́вы Дивеевской (1915)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 1,
 		"type": "event",
 		"subtype": "",
@@ -98398,7 +98474,7 @@
 		"subtype": "",
 		"feast_type": "3",
 		"church_type": "32",
-		"forename": "честна́го сла́внаго проро́ка, Предте́чи и Крести́теля Госпо́дня Иоа́нна",
+		"forename": "честна́го сла́внаго проро́ка, Предте́чи и Крести́теля Госпо́дня Иоа́нна, прор. Заха́рии и прав. Елисаве́ты, роди́телей его́",
 		"name": "Иоанн",
 		"sanctity": "предтеч.",
 		"gender": "male",
@@ -98669,7 +98745,7 @@
 		"church_type": "30",
 		"forename": "равноап. Фе́клы Иконийския, первомученицы",
 		"name": "Фекла",
-		"sanctity": "равноап.",
+		"sanctity": "мц.",
 		"gender": "female",
 		"dual_worship": 0,
 		"common_tropar": false,
@@ -102654,7 +102730,7 @@
 		"id": 124330
 	},
 	{
-		"title": "сщмчч. Диони́сия Ареопагита, епископа Афинскаго, Ру́стика, пресвитера, и Елевфе́рия, диакона (96)",
+		"title": "сщмч. Диони́сия Ареопагита (96)",
 		"translation": "",
 		"level": 5,
 		"priority": 1,
@@ -102663,8 +102739,8 @@
 		"feast_type": "3",
 		"church_type": "30",
 		"forename": "сщмч. Диони́сия Ареопагита",
-		"name": "Дионисий,Рустик,Елевферий",
-		"sanctity": "сщмчч.",
+		"name": "Дионисий",
+		"sanctity": "сщмч.",
 		"gender": "male",
 		"dual_worship": 0,
 		"common_tropar": false,
@@ -102691,21 +102767,46 @@
 			}
 		],
 		"rule": "10-03",
-		"id_list": "s2474,s3114,s623",
+		"id_list": "s2474",
 		"imgs": [
 			"icons-of-saints/2474/p1aun01v24258ea3blv8u6v9u3.png",
-			"icons-of-saints/2474/p1bsi9nq9k1c8a11281mku1ao619jb3.jpg",
-			"icons-of-saints/3114/p1aun0bbu7ti338a1h4rtmua793.png",
-			"icons-of-saints/3114/p1aun0bbu824qvr18jkgs81nvb4.png",
-			"icons-of-saints/3114/p186sbk4sd1uv5goc192316kt11nc5.jpg"
+			"icons-of-saints/2474/p1bsi9nq9k1c8a11281mku1ao619jb3.jpg"
 		],
 		"readings": {
-			"title": "сщмчч.",
+			"title": "сщмч.",
 			"morning": "",
 			"apostle": "Деян.17:16-34",
 			"gospel": "Мф.13:44-54"
 		},
 		"id": 124340
+	},
+	{
+		"title": "сщмчч. Ру́стика, пресвитера, и Елевфе́рия, диакона (96)",
+		"translation": "",
+		"level": 7,
+		"priority": 1,
+		"type": "event",
+		"subtype": "",
+		"feast_type": "3",
+		"church_type": "30",
+		"forename": "сщмчч. Ру́стика, пресвитера, и Елевфе́рия, диакона",
+		"name": "Рустик,Елевферий",
+		"sanctity": "сщмчч.",
+		"gender": "male",
+		"dual_worship": 0,
+		"common_tropar": false,
+		"blessed": false,
+		"minea_id": "",
+		"taks": [],
+		"rule": "10-03",
+		"id_list": "s3114,s623",
+		"imgs": [
+			"icons-of-saints/3114/p1aun0bbu7ti338a1h4rtmua793.png",
+			"icons-of-saints/3114/p1aun0bbu824qvr18jkgs81nvb4.png",
+			"icons-of-saints/3114/p186sbk4sd1uv5goc192316kt11nc5.jpg"
+		],
+		"readings": [],
+		"id": 124341
 	},
 	{
 		"title": "прп. Диони́сия Щепы, затворника Печерского, в Дальних пещерах, иеромонаха (XV)",
@@ -105043,7 +105144,7 @@
 	{
 		"title": "прпп. Андрони́ка и жены его Афана́сии (V)",
 		"translation": "",
-		"level": 6,
+		"level": 7,
 		"priority": 1,
 		"type": "event",
 		"subtype": "",
@@ -106128,7 +106229,7 @@
 		"church_type": "30",
 		"forename": "мчч. Прова, Тара́ха и Андрони́ка",
 		"name": "Пров,Тарах,Андроник",
-		"sanctity": "мч.",
+		"sanctity": "мчч.",
 		"gender": "male",
 		"dual_worship": 1,
 		"common_tropar": false,
@@ -106213,7 +106314,7 @@
 		"id": 125160
 	},
 	{
-		"title": "прп. Амфило́хия Глушицкого, игумена (1452)",
+		"title": "Преподобных отец Диони́сия (1437) и Амфило́хия (1452) Глуши́цких, чудотворцев",
 		"translation": "",
 		"level": 6,
 		"priority": 2,
@@ -106221,18 +106322,23 @@
 		"subtype": "",
 		"feast_type": "3",
 		"church_type": "30",
-		"forename": "прп. Амфило́хия Глушицкого, игумена",
-		"name": "Амфилохий",
-		"sanctity": "прп.",
+		"forename": "прпп. Диони́сия и Амфило́хия Глуши́цких",
+		"name": "Дионисий,Амфилохий",
+		"sanctity": "прпп.",
 		"gender": "male",
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "24039",
 		"taks": [],
 		"rule": "10-12",
-		"id_list": "s5381",
-		"imgs": [],
+		"id_list": "s2022,s5381",
+		"imgs": [
+			"icons-of-saints/2022/p1aknjmv4dtok12vaup6vgr12ks3.png",
+			"icons-of-saints/2022/p190rngmi517qi191od8519te88n3.jpg",
+			"icons-of-saints/2022/p1eakr1pam15sc1mr81ke8iki9t13.jpg",
+			"icons-of-saints/2022/p1eakr1pao10ddpbo1iieq6k15l64.jpg"
+		],
 		"readings": [],
 		"id": 125170
 	},
@@ -107011,7 +107117,7 @@
 	{
 		"title": "Обре́тение мощей сщмч. Фадде́я (Успенского), архиепископа Тверского и Кашинского (1993)",
 		"translation": "",
-		"level": 7,
+		"level": 3,
 		"priority": 3,
 		"type": "event",
 		"subtype": "",
@@ -107024,7 +107130,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "9980",
+		"minea_id": "24025",
 		"taks": [
 			{
 				"id": 2616,
@@ -107099,7 +107205,7 @@
 		"id": 125380
 	},
 	{
-		"title": "мчч. Наза́рия, Герва́сия, Прота́сия и Ке́лсия (54-68)",
+		"title": "мчч. Наза́рия, Герва́сия, Прота́сия и Келси́я (54-68)",
 		"translation": "",
 		"level": 6,
 		"priority": 1,
@@ -107107,7 +107213,7 @@
 		"subtype": "",
 		"feast_type": "3",
 		"church_type": "30",
-		"forename": "мчч. Наза́рия, Герва́сия, Прота́сия и Ке́лсия",
+		"forename": "мчч. Наза́рия, Герва́сия, Прота́сия и Келси́я",
 		"name": "Назарий,Гервасий,Протасий,Келсий",
 		"sanctity": "мчч.",
 		"gender": "male",
@@ -107802,7 +107908,7 @@
 	{
 		"title": "иконы Богородицы «Спорительница хлебов» (XIX)",
 		"translation": "",
-		"level": 7,
+		"level": 3,
 		"priority": 4,
 		"type": "event",
 		"subtype": "",
@@ -107814,7 +107920,7 @@
 		"gender": "female",
 		"dual_worship": 0,
 		"common_tropar": false,
-		"blessed": false,
+		"blessed": true,
 		"minea_id": "20860",
 		"taks": [
 			{
@@ -108508,7 +108614,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "11061",
 		"taks": [
 			{
 				"id": 1802,
@@ -109978,7 +110084,7 @@
 	},
 	{
 		"title": "Празднование Казанской иконе Божией Матери (в память избавления Москвы и Руси от поляков в 1612 г.)",
-		"translation": "",
+		"translation": "Казанской иконы Божией Матери",
 		"level": 2,
 		"priority": 1,
 		"type": "event",
@@ -111708,7 +111814,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "24098",
 		"taks": [
 			{
 				"id": 1283,
@@ -112049,7 +112155,7 @@
 		"church_type": "30",
 		"forename": "мчч. Тере́нтия и Неони́ллы и чад их Сарви́ла, Фота, Феоду́ла, Иера́кса, Нита, Ви́ла и Евни́кии",
 		"name": "Терентий,Неонилла,Сарвил,Феодул,Иеракс,Нит,Вил,Евникия",
-		"sanctity": "мч.",
+		"sanctity": "мчч.",
 		"gender": "male",
 		"dual_worship": 1,
 		"common_tropar": false,
@@ -114102,7 +114208,7 @@
 		"id": 127020
 	},
 	{
-		"title": "сщмчч. Акепси́ма, епископа, Ио́сифа, пресвитера и Аифа́ла, диакона (IV)",
+		"title": "сщмчч. Акепси́мы, епископа, Ио́сифа, пресвитера и Аифа́ла, диакона (IV)",
 		"translation": "",
 		"level": 6,
 		"priority": 1,
@@ -114110,8 +114216,8 @@
 		"subtype": "",
 		"feast_type": "3",
 		"church_type": "30",
-		"forename": "сщмчч. Акепси́ма, епископа, Ио́сифа, пресвитера и Аифа́ла, диакона",
-		"name": "Акепсим,Иосиф,Аифал",
+		"forename": "сщмчч. Акепси́мы, епископа, Ио́сифа, пресвитера и Аифа́ла, диакона",
+		"name": "Акепсима,Иосиф,Аифал",
 		"sanctity": "сщмчч.",
 		"gender": "male",
 		"dual_worship": 1,
@@ -114242,7 +114348,7 @@
 		"feast_type": "3",
 		"church_type": "",
 		"forename": "мчч. А́ттика, Ага́пия, Евдокси́я, Кате́рия, Истука́рия, Пакто́вия, Никтополио́на и дружины их",
-		"name": "Аттик,Агапий,Евдоксий,Катерий,Истукарий,Пактовий",
+		"name": "Аттик,Агапий,Евдоксий,Катерий,Истукарий,Пактовий,Никтополио́н",
 		"sanctity": "мчч.",
 		"gender": "male",
 		"dual_worship": 0,
@@ -114251,13 +114357,13 @@
 		"minea_id": "",
 		"taks": [],
 		"rule": "11-03",
-		"id_list": "s4194,s4028,s140,s4893,s2282,s4059",
+		"id_list": "s4194,s4028,s140,s4893,s2282,s4059,s1166",
 		"imgs": [],
 		"readings": [],
 		"id": 127050
 	},
 	{
-		"title": "прп. Акепси́ма Антиохийского (IV)",
+		"title": "прп. Акепси́мы Антиохийского (IV)",
 		"translation": "",
 		"level": 7,
 		"priority": 2,
@@ -114265,8 +114371,8 @@
 		"subtype": "",
 		"feast_type": "3",
 		"church_type": "",
-		"forename": "прп. Акепси́ма Антиохийского",
-		"name": "Акепсим,Никтополион",
+		"forename": "прп. Акепси́мы Антиохийского",
+		"name": "Акепсима",
 		"sanctity": "прп.",
 		"gender": "male",
 		"dual_worship": 0,
@@ -114275,7 +114381,7 @@
 		"minea_id": "",
 		"taks": [],
 		"rule": "11-03",
-		"id_list": "s1337,s1166",
+		"id_list": "s1337",
 		"imgs": [],
 		"readings": [],
 		"id": 127060
@@ -114480,7 +114586,7 @@
 		"church_type": "30",
 		"forename": "сщмчч. Ника́ндра, епископа Мирскаго, и Ерме́я, пресвитера",
 		"name": "Никандр,Ермей",
-		"sanctity": "сщмч.",
+		"sanctity": "сщмчч.",
 		"gender": "male",
 		"dual_worship": 1,
 		"common_tropar": false,
@@ -114922,7 +115028,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "24141",
 		"taks": [
 			{
 				"id": 3941,
@@ -116043,7 +116149,7 @@
 		"feast_type": "3",
 		"church_type": "31",
 		"forename": "архистратига Михаила и прочих Небесных Сил безплотных, архангелов Гаврии́ла, Рафаи́ла, Урии́ла, Селафии́ла, Иегудии́ла, Варахии́ла, Иеремии́ла",
-		"name": "ангг.",
+		"name": "Михаил,Гаврии́л,Рафаи́л,Урии́л,Селафии́л,Иегудии́л,Варахии́л,Иеремии́л",
 		"sanctity": "",
 		"gender": "male",
 		"dual_worship": 0,
@@ -119937,7 +120043,7 @@
 		],
 		"readings": {
 			"title": "Введение",
-			"morning": "Лк.1:39-49:56",
+			"morning": "Лк.1:39-49,56",
 			"apostle": "Евр.9:1-7",
 			"gospel": "Лк.10:38-42,11:27-28"
 		},
@@ -125943,7 +126049,7 @@
 		"readings": {
 			"title": "свт.",
 			"morning": "Ин.10:9-16",
-			"apostle": "Евр.7:26-8:6",
+			"apostle": "Евр.7:26-8:2",
 			"gospel": "Ин.10:9-16"
 		},
 		"id": 129820
@@ -126511,7 +126617,7 @@
 		"dual_worship": 0,
 		"common_tropar": false,
 		"blessed": false,
-		"minea_id": "",
+		"minea_id": "24292",
 		"taks": [
 			{
 				"id": 2945,
@@ -128286,7 +128392,7 @@
 		"id": 130440
 	},
 	{
-		"title": "сщмчч. Фадде́я (Успенского), архиепископа Тверского и Кашинского, Николая (Клементьева), Великоустюжского, архиепископа, Илии́ Бенеманского, Иоа́нна Миронского, Влади́мира Преображенского и Николая Кобранова, пресвитеров (1937)",
+		"title": "сщмч. Фадде́я (Успенского), архиепископа Тверского и Кашинского (1937)",
 		"translation": "",
 		"level": 7,
 		"priority": 3,
@@ -128294,9 +128400,9 @@
 		"subtype": "",
 		"feast_type": "3",
 		"church_type": "",
-		"forename": "сщмчч. Фадде́я, архиепископа Тверского и Кашинского, Николая, Великоустюжского, архиепископа, Илии́ Бенеманского, Иоа́нна Миронского, Влади́мира Преображенского и Николая Кобранова, пресвитеров",
-		"name": "Фаддей,Николай,Илия,Иоанн,Владимир,Николай",
-		"sanctity": "сщмчч.",
+		"forename": "сщмч. Фадде́я, архиепископа Тверского и Кашинского",
+		"name": "Фаддей",
+		"sanctity": "сщмч.",
 		"gender": "male",
 		"dual_worship": 0,
 		"common_tropar": false,
@@ -128332,15 +128438,40 @@
 			}
 		],
 		"rule": "12-18",
-		"id_list": "s2023,s4290,s2509,s756,s3346,s3590",
+		"id_list": "s2023",
 		"imgs": [
 			"icons-of-saints/2023/p1avgjhq8c1t18gqqct81jbv1rpk3.png",
 			"icons-of-saints/2023/p1avgjhq8doa07i11trraot1q5o4.png",
-			"icons-of-saints/2023/p1avgjmd32147b1ocs10nj1pr4o1u3.png",
-			"icons-of-saints/4290/p1dq1isfkemgi1cgi1ec69fk1eia3.jpg"
+			"icons-of-saints/2023/p1avgjmd32147b1ocs10nj1pr4o1u3.png"
 		],
 		"readings": [],
 		"id": 130450
+	},
+	{
+		"title": "сщмчч. Николая (Клементьева), Великоустюжского, архиепископа, Илии́ Бенеманского, Иоа́нна Миронского, Влади́мира Преображенского и Николая Кобранова, пресвитеров (1937)",
+		"translation": "",
+		"level": 7,
+		"priority": 3,
+		"type": "event",
+		"subtype": "",
+		"feast_type": "3",
+		"church_type": "",
+		"forename": "сщмчч. Николая, Великоустюжского, архиепископа, Илии́ Бенеманского, Иоа́нна Миронского, Влади́мира Преображенского и Николая Кобранова, пресвитеров",
+		"name": "Николай,Илия,Иоанн,Владимир,Николай",
+		"sanctity": "сщмчч.",
+		"gender": "male",
+		"dual_worship": 0,
+		"common_tropar": false,
+		"blessed": false,
+		"minea_id": "",
+		"taks": [],
+		"rule": "12-18",
+		"id_list": "s4290,s2509,s756,s3346,s3590",
+		"imgs": [
+			"icons-of-saints/4290/p1dq1isfkemgi1cgi1ec69fk1eia3.jpg"
+		],
+		"readings": [],
+		"id": 130455
 	},
 	{
 		"title": "сщмч. Се́ргия Астахова, диакона и мц. Веры Трукс (1942)",
